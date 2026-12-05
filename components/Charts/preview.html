@@ -1,0 +1,19 @@
+<!-- @dsCard group="Data" height=640 width=1060 subtitle="Bar, line, donut and funnel in signal ink" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1000px"><div class="ins-chartbox"><div style="display:flex;justify-content:space-between;margin-bottom:12px"><span class="ins-label">Leads per week</span><span class="ins-legend"><span><i style="background:var(--signal)"></i>Won</span><span><i style="background:var(--series-2)"></i>Lost</span></span></div><svg class="ins-chart" id="bar" viewBox="0 0 440 200"></svg></div>
+<div class="ins-chartbox"><div style="display:flex;justify-content:space-between;margin-bottom:12px"><span class="ins-label">Revenue (₹L)</span><span class="ins-legend"><span><i style="background:var(--signal)"></i>Actual</span><span><i style="background:var(--ink)"></i>Target</span></span></div><svg class="ins-chart" id="line" viewBox="0 0 440 200"></svg></div>
+<div class="ins-chartbox"><span class="ins-label">Source mix</span><div style="display:flex;gap:24px;align-items:center;margin-top:12px"><svg width="150" height="150" viewBox="0 0 150 150" id="don"></svg><div class="ins-legend" style="flex-direction:column;gap:8px" id="dl"></div></div></div>
+<div class="ins-chartbox"><span class="ins-label">Pipeline funnel</span><div class="ins-funnel" style="margin-top:14px" id="fn"></div></div></div>
+</div>
+<script>
+const ns='http://www.w3.org/2000/svg';const S=(h,id)=>document.getElementById(id).innerHTML=h;
+const W=[12,18,9,22,16,28,24],L=[6,5,8,4,6,3,5];let b='';for(let i=0;i<4;i++)b+='<line class="grid" x1="30" x2="430" y1="'+(20+i*50)+'" y2="'+(20+i*50)+'"/><text class="axis" x="0" y="'+(24+i*50)+'">'+(30-i*10)+'</text>';
+W.forEach((w,i)=>{const x=40+i*56;b+='<rect class="bar" x="'+x+'" y="'+(170-w*5)+'" width="20" height="'+w*5+'" rx="3"><title>Won '+w+'</title></rect><rect class="bar bar--dim" style="fill:var(--series-2)" x="'+(x+22)+'" y="'+(170-L[i]*5)+'" width="20" height="'+L[i]*5+'" rx="3"/><text class="axis" x="'+(x+10)+'" y="190">W'+(i+1)+'</text>'});S(b,'bar');
+const A=[10,14,13,20,24,22,31],Tg=[12,15,18,20,23,26,29];const pt=(a,i)=>(40+i*66)+','+(170-a*4.6);let l='';for(let i=0;i<4;i++)l+='<line class="grid" x1="30" x2="430" y1="'+(20+i*50)+'" y2="'+(20+i*50)+'"/>';
+l+='<polygon class="area" points="40,170 '+A.map(pt).join(' ')+' 436,170"/><polyline class="line line--ink" points="'+Tg.map(pt).join(' ')+'"/><polyline class="line" points="'+A.map(pt).join(' ')+'"/>'+A.map((a,i)=>'<circle class="dot" r="5" cx="'+(40+i*66)+'" cy="'+(170-a*4.6)+'"/>').join('');S(l,'line');
+const D=[['Meta Ads',46,'var(--signal)'],['WhatsApp',28,'var(--series-2)'],['Referral',16,'var(--ink-muted)'],['Organic',10,'var(--led-off)']];let a=0,d='';const C=2*Math.PI*52;D.forEach(x=>{const len=C*x[1]/100;d+='<circle cx="75" cy="75" r="52" fill="none" stroke="'+x[2]+'" stroke-width="22" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-a)+'" transform="rotate(-90 75 75)"/>';a+=len});d+='<text x="75" y="82" text-anchor="middle" style="font:800 22px var(--font-dot);fill:var(--ink)">412</text>';S(d,'don');S(D.map(x=>'<span><i style="background:'+x[2]+'"></i>'+x[0]+' '+x[1]+'%</span>').join(''),'dl');
+const F=[['Leads',1240],['Contacted',860],['Qualified',410],['Proposal',190],['Won',74]];S(F.map(f=>'<div class="ins-funnel__row"><span>'+f[0]+'</span><div class="ins-funnel__bar" style="--w:'+(f[1]/1240*100)+'%"></div><b>'+f[1]+'</b></div>').join(''),'fn');
+</script>
+</body></html>

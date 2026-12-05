@@ -1,0 +1,11 @@
+<!-- @dsCard group="AI Chat" height=400 subtitle="Mic key, live waveform, listening state" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div class="ins-voice" style="max-width:520px;margin:auto"><span class="ins-label" id="vs">Tap to talk</span><div class="ins-wave" id="wv"></div><button class="ins-mic" id="mc" aria-label="Start voice"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><span style="font-size:14px;color:var(--chassis-muted);text-align:center;min-height:42px" id="tx"></span></div>
+</div>
+<script>
+const wv=document.getElementById('wv');for(let i=0;i<28;i++)wv.appendChild(document.createElement('i'));const bars=[...wv.children];let on=false,t;const mc=document.getElementById('mc'),vs=document.getElementById('vs'),tx=document.getElementById('tx');
+mc.onclick=()=>{on=!on;mc.classList.toggle('is-live',on);vs.textContent=on?'Listening…':'Tap to talk';if(on){tx.textContent='Mera kal ka meeting kitne baje hai?';t=setInterval(()=>bars.forEach((b,i)=>b.style.height=(8+Math.abs(Math.sin(Date.now()/180+i*0.6))*Math.random()*54)+'px'),90)}else{clearInterval(t);bars.forEach(b=>b.style.height='14px');tx.textContent=''}};
+</script>
+</body></html>

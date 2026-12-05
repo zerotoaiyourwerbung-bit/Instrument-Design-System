@@ -1,0 +1,14 @@
+<!-- @dsCard group="Forms" height=360 subtitle="Drop zone with per-file progress" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div style="max-width:520px;display:flex;flex-direction:column;gap:14px"><div class="ins-drop" id="dz" tabindex="0" role="button" aria-label="Upload files"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><b>Drop files here</b><span class="ins-hint">PDF, XLSX, CSV up to 25 MB</span><span class="ins-key ins-key--sm" style="margin-top:6px">Browse files</span><input type="file" id="fi" multiple hidden></div><div id="fl" style="display:flex;flex-direction:column;gap:10px"></div></div>
+</div>
+<script>
+const dz=document.getElementById('dz'),fi=document.getElementById('fi'),fl=document.getElementById('fl');
+function add(n,s){const d=document.createElement('div');d.className='ins-file';const e=(n.split('.').pop()||'').slice(0,4).toUpperCase();d.innerHTML='<span class="ins-file__ext">'+e+'</span><div class="ins-file__main"><span class="ins-file__name">'+n+'</span><div class="ins-bar"><i></i></div></div><span class="ins-hint">'+s+'</span>';fl.appendChild(d);const i=d.querySelector('i');let p=0;const t=setInterval(()=>{p+=Math.random()*22;if(p>=100){p=100;clearInterval(t);d.querySelector('.ins-hint').innerHTML='<span class="ins-led ins-led--ok"></span>Done'}i.parentNode.style.setProperty('--v',p+'%');i.style.setProperty('--v',p+'%')},250)}
+add('leads-december.csv','48 KB');
+dz.onclick=()=>fi.click();dz.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')fi.click()};fi.onchange=()=>[...fi.files].forEach(f=>add(f.name,Math.round(f.size/1024)+' KB'));
+['dragenter','dragover'].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.add('is-over')}));['dragleave','drop'].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.remove('is-over')}));dz.addEventListener('drop',e=>[...e.dataTransfer.files].forEach(f=>add(f.name,Math.round(f.size/1024)+' KB')));
+</script>
+</body></html>

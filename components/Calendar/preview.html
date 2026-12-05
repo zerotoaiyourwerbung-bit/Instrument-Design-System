@@ -1,0 +1,13 @@
+<!-- @dsCard group="Data" height=620 width=900 subtitle="Month view with events and today marker" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div class="ins-cal" id="cal" style="max-width:860px"></div>
+</div>
+<script>
+const E={3:[['Demo: Patel Agro','s']],8:[['Follow-up call']],12:[['Proposal due','s'],['Team sync']],18:[['Meta Ads review']],24:[['Renewal: Gupta']]};const T=12;
+const M='December 2026';let h='<div class="ins-cal__head"><b style="font-size:17px">'+M+'</b><span style="flex:1"></span><button class="ins-key ins-key--sm ins-key--round" style="width:36px" aria-label="Previous">‹</button><button class="ins-key ins-key--sm">Today</button><button class="ins-key ins-key--sm ins-key--round" style="width:36px" aria-label="Next">›</button></div><div class="ins-cal__grid">';
+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d=>h+='<div class="ins-cal__dow">'+d+'</div>');h+='<div class="ins-cal__day is-out"><b>29</b></div><div class="ins-cal__day is-out"><b>30</b></div>';
+for(let d=1;d<=31;d++){h+='<button class="ins-cal__day'+(d===T?' is-today':'')+'"><b>'+d+'</b>'+(E[d]||[]).map(e=>'<span class="ins-cal__ev'+(e[1]?' ins-cal__ev--signal':'')+'">'+e[0]+'</span>').join('')+'</button>'}h+='<div class="ins-cal__day is-out"><b>1</b></div><div class="ins-cal__day is-out"><b>2</b></div></div>';document.getElementById('cal').innerHTML=h;
+</script>
+</body></html>

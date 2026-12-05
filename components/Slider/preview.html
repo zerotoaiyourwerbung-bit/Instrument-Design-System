@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=210 subtitle="Fader with a travelling cap" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div style="max-width:480px;display:flex;flex-direction:column;gap:26px"><div class="ins-field"><div style="display:flex;justify-content:space-between"><label class="ins-label" for="r1">Temperature</label><b class="ins-label" id="o1" style="color:var(--ink)">0.7</b></div><input id="r1" class="ins-range" type="range" min="0" max="1" step="0.1" value="0.7"></div>
+<div class="ins-field"><div style="display:flex;justify-content:space-between"><label class="ins-label" for="r2">Budget</label><b class="ins-label" id="o2" style="color:var(--ink)">₹50,000</b></div><input id="r2" class="ins-range" type="range" min="0" max="200000" step="5000" value="50000"></div></div>
+</div>
+<script>
+function b(r,o,f){const u=()=>{r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%');o.textContent=f(r.value)};r.oninput=u;u()}
+b(document.getElementById('r1'),document.getElementById('o1'),v=>(+v).toFixed(1));b(document.getElementById('r2'),document.getElementById('o2'),v=>'₹'+(+v).toLocaleString('en-IN'));
+</script>
+</body></html>

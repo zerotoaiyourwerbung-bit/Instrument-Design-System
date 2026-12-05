@@ -1,0 +1,25 @@
+<!-- @dsCard group="Actions" height=200 subtitle="Keys with real travel" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<button class="ins-key ins-key--signal"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>New deal</button>
+<button class="ins-key">Import CSV</button>
+<button class="ins-key ins-key--ghost">Filters</button>
+<button class="ins-key ins-key--danger">Delete</button>
+<button class="ins-key ins-key--signal ins-key--round" aria-label="Send"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<button class="ins-key ins-key--signal ins-key--sm">Small</button>
+<button class="ins-key ins-key--sm">Small</button>
+<button class="ins-key ins-key--signal ins-key--lg">Large key</button>
+<button class="ins-key" disabled>Disabled</button>
+<button class="ins-key ins-key--signal" id="load">Save and sync</button>
+<span class="ins-hint">Press any key to feel the travel. Click "Save and sync" for loading.</span>
+</div></div>
+</div>
+<script>
+const b=document.getElementById('load');b.addEventListener('click',()=>{b.classList.add('is-loading');b.setAttribute('aria-busy','true');setTimeout(()=>{b.classList.remove('is-loading');b.removeAttribute('aria-busy');},1600);});
+</script>
+</body></html>

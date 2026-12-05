@@ -1,0 +1,10 @@
+<!-- @dsCard group="Forms" height=130 subtitle="LED row rating" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div style="display:flex;flex-direction:column;gap:10px"><span class="ins-label">How was the call?</span><div class="ins-rating" id="rt" role="radiogroup" aria-label="Rating"></div></div>
+</div>
+<script>
+const r=document.getElementById('rt');for(let i=1;i<=5;i++){const b=document.createElement('button');b.setAttribute('aria-label',i+' of 5');b.onclick=()=>[...r.children].forEach((c,j)=>c.classList.toggle('on',j<i));r.appendChild(b)}r.children[3].click();
+</script>
+</body></html>

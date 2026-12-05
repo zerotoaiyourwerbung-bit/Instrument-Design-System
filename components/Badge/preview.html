@@ -1,0 +1,17 @@
+<!-- @dsCard group="Data" height=150 subtitle="Status chips with an LED" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<span class="ins-badge ins-badge--solid"><span class="ins-led ins-led--on"></span>Hot</span>
+<span class="ins-badge"><span class="ins-led ins-led--ok"></span>Qualified</span>
+<span class="ins-badge ins-badge--ghost"><span class="ins-led ins-led--ring"></span>Follow-up</span>
+<span class="ins-badge"><span class="ins-led ins-led--warn ins-led--blink"></span>Agent running</span>
+<span class="ins-badge"><span class="ins-led ins-led--danger"></span>Payment failed</span>
+<span class="ins-badge ins-badge--signal">New</span>
+</div>
+<span class="ins-hint"><span class="ins-led ins-led--on ins-led--pulse"></span>A pulsing LED means live: someone is typing or an agent is working.</span>
+</div>
+</div>
+</body></html>

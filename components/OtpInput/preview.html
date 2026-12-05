@@ -1,0 +1,11 @@
+<!-- @dsCard group="Forms" height=190 subtitle="Dot-matrix digits that auto-advance" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div class="ins-field"><span class="ins-label">Enter the 6 digit code sent to 98260 xxxxx</span><div class="ins-otp" id="otp"></div><span class="ins-hint" id="oh">Code expires in 5:00</span></div>
+</div>
+<script>
+const o=document.getElementById('otp'),h=document.getElementById('oh');for(let i=0;i<6;i++){const x=document.createElement('input');x.maxLength=1;x.inputMode='numeric';x.setAttribute('aria-label','Digit '+(i+1));o.appendChild(x)}
+const xs=[...o.children];xs[0].value='4';xs[1].value='8';xs.forEach((x,i)=>{x.oninput=()=>{x.value=x.value.replace(/\D/g,'');if(x.value&&xs[i+1])xs[i+1].focus();if(xs.every(a=>a.value))h.innerHTML='<span class="ins-led ins-led--ok"></span>Code accepted'};x.onkeydown=e=>{if(e.key==='Backspace'&&!x.value&&xs[i-1])xs[i-1].focus()};x.onpaste=e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'');if(t){e.preventDefault();xs.forEach((a,j)=>a.value=t[j]||'');xs[Math.min(t.length,5)].focus()}}});
+</script>
+</body></html>

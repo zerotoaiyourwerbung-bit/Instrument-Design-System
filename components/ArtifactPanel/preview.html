@@ -1,0 +1,17 @@
+<!-- @dsCard group="AI Chat" height=520 width=1020 subtitle="Side canvas with preview, code and copy" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div style="display:grid;grid-template-columns:1fr 1.2fr;gap:16px;max-width:980px"><div class="ins-chat"><div class="ins-msg-user">Ek simple pricing card bana do.</div><p class="ins-msg-ai">Ban gaya. Right side mein preview dekho, code tab mein copy kar sakte ho.</p><div class="ins-tool"><svg class="ins-tool__tick" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7l3 3 7-7"/></svg><span class="ins-tool__name">create_artifact</span><span class="ins-tool__time">1.2s</span></div></div>
+<div class="ins-artifact" style="height:430px"><div class="ins-artifact__bar"><b style="font-size:14px">pricing-card.html</b><span class="ins-badge ins-badge--ghost">v2</span><div class="ins-seg" style="margin-left:auto" id="sg"><button aria-pressed="true" data-t="pv">Preview</button><button aria-pressed="false" data-t="cd">Code</button></div><button class="ins-key ins-key--sm ins-key--round" style="width:36px" aria-label="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg></button></div>
+<div id="pv" style="flex:1;display:grid;place-items:center;padding:20px"><div class="ins-plan" style="width:240px"><span class="ins-label">Growth</span><div class="ins-readout">₹2,999</div><ul><li><i class="ins-led ins-led--ok"></i>10 users</li><li><i class="ins-led ins-led--ok"></i>AI agent</li></ul><button class="ins-key ins-key--signal">Get Growth</button></div></div>
+<div id="cd" hidden style="flex:1;overflow:auto" class="ins-code"><pre>&lt;div class="plan"&gt;
+  &lt;span&gt;Growth&lt;/span&gt;
+  &lt;h2&gt;₹2,999&lt;/h2&gt;
+  &lt;button&gt;Get Growth&lt;/button&gt;
+&lt;/div&gt;</pre></div></div></div>
+</div>
+<script>
+document.querySelectorAll('#sg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sg button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('pv').hidden=b.dataset.t!=='pv';document.getElementById('cd').hidden=b.dataset.t!=='cd'});
+</script>
+</body></html>

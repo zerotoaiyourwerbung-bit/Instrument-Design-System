@@ -1,0 +1,16 @@
+<!-- @dsCard group="Feedback" height=230 subtitle="Notifications print out of a slot" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%">
+<div style="max-width:420px">
+<div class="ins-slot" aria-hidden="true"></div>
+<div id="host" role="status" aria-live="polite"></div>
+</div>
+<button class="ins-key ins-key--signal ins-key--sm" id="go" style="margin-top:14px">Print a toast</button>
+</div>
+<script>
+const M=[['ok','Deal won','Sharma Textiles · ₹4,80,000'],['on','New lead from Meta Ads','Jain Solar asked for a demo'],['warn','WhatsApp template pending','Meta review usually takes 1 hour']];let n=0;
+function go(){const m=M[n++%M.length];const h=document.getElementById('host');h.innerHTML='<div class="ins-toast is-printing"><span class="ins-led ins-led--'+m[0]+'" style="margin-top:6px"></span><div><div style="font-weight:700">'+m[1]+'</div><div class="ins-hint">'+m[2]+'</div></div></div>';}
+go();document.getElementById('go').onclick=go;
+</script>
+</body></html>

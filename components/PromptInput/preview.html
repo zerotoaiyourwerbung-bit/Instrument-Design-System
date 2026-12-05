@@ -1,0 +1,15 @@
+<!-- @dsCard group="AI" height=170 subtitle="Recessed slot, signal send key, pulsing mic while listening" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%">
+<label class="ins-prompt" style="max-width:560px"><span class="ins-sr">Message</span>
+<input type="text" placeholder="Kuch bhi poochho…">
+<button class="ins-key ins-key--round" id="mic" aria-label="Speak" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0014 0M12 18v3"></path></svg></button>
+<button class="ins-key ins-key--signal ins-key--round" aria-label="Send"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button>
+</label>
+<div style="display:flex;gap:10px;margin-top:12px;align-items:center"><span class="ins-badge"><span class="ins-led ins-led--on"></span>Sales agent · fast</span><span class="ins-hint">Press the mic to see the listening pulse</span></div>
+</div>
+<script>
+const m=document.getElementById('mic');m.onclick=()=>{const on=m.getAttribute('aria-pressed')!=='true';m.setAttribute('aria-pressed',on);m.classList.toggle('is-listening',on);m.classList.toggle('ins-key--signal',on);};
+</script>
+</body></html>

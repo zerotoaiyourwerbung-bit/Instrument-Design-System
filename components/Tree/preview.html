@@ -1,0 +1,11 @@
+<!-- @dsCard group="Display" height=330 subtitle="Expandable hierarchy (files, orgs, categories)" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<ul class="ins-tree" role="tree" style="max-width:320px" id="tr"></ul>
+</div>
+<script>
+const D=[{n:'Zero To AI',c:[{n:'Courses',c:[{n:'AI Revenue System'},{n:'AI Agent Basics'}]},{n:'Campaigns',c:[{n:'Meta Ads'},{n:'WhatsApp'}]}]},{n:'Integra Magna',c:[{n:'Packaging'},{n:'Brand kits'}]}];
+function R(list,el){list.forEach(x=>{const li=document.createElement('li');li.setAttribute('role','treeitem');const b=document.createElement('button');b.className='ins-tree__row';const ar='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3l5 5-5 5"/></svg>';b.innerHTML=(x.c?ar:'<span style="width:12px"></span>')+x.n;li.appendChild(b);if(x.c){const u=document.createElement('ul');u.setAttribute('role','group');u.hidden=true;R(x.c,u);li.appendChild(u);b.setAttribute('aria-expanded','false');b.onclick=()=>{const o=u.hidden;u.hidden=!o;b.setAttribute('aria-expanded',o)}}else b.onclick=()=>{document.querySelectorAll('.ins-tree__row').forEach(r=>r.removeAttribute('aria-selected'));b.setAttribute('aria-selected','true')};el.appendChild(li)})}R(D,document.getElementById('tr'));document.querySelector('.ins-tree__row').click();
+</script>
+</body></html>

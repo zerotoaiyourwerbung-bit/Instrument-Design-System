@@ -1,0 +1,15 @@
+<!-- @dsCard group="Overlays" height=460 subtitle="Dialog with scrim, focus-safe close" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}.ins-root{min-height:460px;box-sizing:border-box}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:460px;box-sizing:border-box;position:relative">
+<div style="display:flex;gap:12px"><button class="ins-key" id="open1">Open dialog</button><button class="ins-key ins-key--danger" id="open2">Delete deal</button></div><p class="ins-hint" style="margin-top:14px">Esc or the scrim closes it.</p>
+<div class="ins-scrim" id="sc" hidden></div>
+</div>
+<script>
+const sc=document.getElementById('sc');
+const tpl={1:'<div class="ins-modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="ins-modal__head"><h3 id="mt">New deal</h3><button class="ins-key ins-key--sm ins-key--round" data-x aria-label="Close" style="width:36px">×</button></div><div class="ins-modal__body"><div class="ins-field"><label class="ins-label" for="m1">Company</label><input class="ins-input" id="m1" placeholder="Sharma Textiles"></div><div class="ins-field"><label class="ins-label" for="m2">Value</label><input class="ins-input" id="m2" placeholder="₹0" style="font-family:var(--font-mono)"></div></div><div class="ins-modal__foot"><button class="ins-key ins-key--ghost" data-x>Cancel</button><button class="ins-key ins-key--signal" data-x>Create deal</button></div></div>',
+2:'<div class="ins-modal" role="alertdialog" aria-modal="true" aria-labelledby="mt"><div class="ins-modal__head"><h3 id="mt">Delete this deal?</h3></div><div class="ins-modal__body">Sharma Textiles and its 14 activities will be removed. This cannot be undone.</div><div class="ins-modal__foot"><button class="ins-key" data-x>Keep it</button><button class="ins-key ins-key--danger" data-x>Delete</button></div></div>'};
+let last;function show(n,b,nf){last=b;sc.innerHTML=tpl[n];sc.hidden=false;sc.querySelectorAll('[data-x]').forEach(x=>x.onclick=hide);const f=sc.querySelector('input,button');!nf&&f&&f.focus()}function hide(){sc.hidden=true;last&&last.focus()}
+document.getElementById('open1').onclick=e=>show(1,e.target);document.getElementById('open2').onclick=e=>show(2,e.target);sc.onclick=e=>{if(e.target===sc)hide()};document.onkeydown=e=>{if(e.key==='Escape'&&!sc.hidden)hide()};show(1,document.getElementById('open1'),1);
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+<!-- @dsCard group="Data" height=520 width=1000 subtitle="Drag cards between stages" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div class="ins-kan" id="kb"></div>
+</div>
+<script>
+const S={New:[['Mehta Print','₹1.2L'],['Joshi Foods','₹80K']],Qualified:[['Sharma Textiles','₹4.8L']],Proposal:[['Patel Agro','₹3.1L'],['Gupta Traders','₹95K']],Won:[['Verma Steel','₹6L']]};const kb=document.getElementById('kb');let drag=null;
+Object.keys(S).forEach(k=>{const c=document.createElement('div');c.className='ins-kan__col';c.dataset.k=k;c.innerHTML='<div style="display:flex;justify-content:space-between;padding:2px 4px 6px"><span class="ins-label">'+k+'</span><span class="ins-label" data-n></span></div>';S[k].forEach(d=>c.appendChild(card(d)));
+c.ondragover=e=>{e.preventDefault();c.classList.add('is-over')};c.ondragleave=()=>c.classList.remove('is-over');c.ondrop=e=>{e.preventDefault();c.classList.remove('is-over');if(drag){c.appendChild(drag);cnt()}};kb.appendChild(c)});
+function card(d){const e=document.createElement('div');e.className='ins-kan__card';e.draggable=true;e.innerHTML='<b>'+d[0]+'</b><div style="display:flex;justify-content:space-between;align-items:center"><span class="ins-label" style="color:var(--ink)">'+d[1]+'</span><span class="ins-avatar ins-avatar--sm">RC</span></div>';e.ondragstart=()=>{drag=e;e.classList.add('is-drag')};e.ondragend=()=>{e.classList.remove('is-drag');drag=null};return e}
+function cnt(){kb.querySelectorAll('.ins-kan__col').forEach(c=>c.querySelector('[data-n]').textContent=c.querySelectorAll('.ins-kan__card').length)}cnt();
+</script>
+</body></html>

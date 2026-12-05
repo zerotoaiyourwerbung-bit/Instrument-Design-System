@@ -1,0 +1,18 @@
+<!-- @dsCard group="Navigation" height=380 subtitle="Chassis navigation with LED for the current page" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%">
+<nav class="ins-nav" aria-label="Main">
+<div style="display:flex;align-items:center;gap:10px;padding:0 10px 14px"><span aria-hidden="true" style="width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,var(--signal-top),var(--signal-bottom));box-shadow:inset 0 -3px 0 var(--signal-edge)"></span><span style="font-weight:800;font-size:17px;color:#F5F4F0">Instrument CRM</span></div>
+<span class="ins-label">Workspace</span>
+<a class="ins-nav__item" href="#"><span class="ins-led"></span>Inbox<span class="ins-nav__count">24</span></a>
+<a class="ins-nav__item" href="#"><span class="ins-led"></span>Leads</a>
+<a class="ins-nav__item" href="#" aria-current="page"><span class="ins-led"></span>Pipeline</a>
+<a class="ins-nav__item" href="#"><span class="ins-led"></span>AI Agents<span class="ins-nav__count">5/8</span></a>
+<a class="ins-nav__item" href="#"><span class="ins-led"></span>Reports</a>
+</nav>
+</div>
+<script>
+document.querySelectorAll('.ins-nav__item').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.ins-nav__item').forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','page');}));
+</script>
+</body></html>

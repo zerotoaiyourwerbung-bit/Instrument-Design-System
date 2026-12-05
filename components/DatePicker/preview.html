@@ -1,0 +1,15 @@
+<!-- @dsCard group="Forms" height=420 subtitle="Month grid with signal selection" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div style="display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap"><div class="ins-field" style="width:260px"><label class="ins-label" for="d">Follow-up date</label><input class="ins-input" id="d" readonly value="Select a date" style="cursor:pointer;font-family:var(--font-mono);font-weight:700"></div>
+<div class="ins-panel ins-panel--tight" style="width:300px" id="cal"></div></div>
+</div>
+<script>
+const el=document.getElementById('cal'),inp=document.getElementById('d');let y=2026,m=11,sel=null;const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function draw(){const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();let h='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><button class="ins-key ins-key--sm ins-key--round" data-n="-1" style="width:36px" aria-label="Previous month">‹</button><b>'+M[m]+' '+y+'</b><button class="ins-key ins-key--sm ins-key--round" data-n="1" style="width:36px" aria-label="Next month">›</button></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center">';
+['S','M','T','W','T','F','S'].forEach(d=>h+='<span class="ins-label" style="justify-content:center">'+d+'</span>');for(let i=0;i<first;i++)h+='<i></i>';
+for(let d=1;d<=days;d++){const on=sel&&sel[0]==y&&sel[1]==m&&sel[2]==d;h+='<button data-d="'+d+'" style="height:36px;border:none;border-radius:8px;cursor:pointer;font:700 13px var(--font-mono);'+(on?'background:linear-gradient(180deg,var(--signal-top),var(--signal-bottom));color:var(--signal-ink)':'background:transparent;color:var(--ink)')+'">'+d+'</button>'}el.innerHTML=h+'</div>';
+el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{m+=+b.dataset.n;if(m<0){m=11;y--}if(m>11){m=0;y++}draw()});el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{sel=[y,m,+b.dataset.d];inp.value=b.dataset.d+' '+M[m].slice(0,3)+' '+y;draw()})}draw();
+</script>
+</body></html>

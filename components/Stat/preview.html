@@ -1,0 +1,17 @@
+<!-- @dsCard group="Data" height=190 subtitle="Dot-matrix readouts that count up" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div class="ins-stat"><span class="ins-label"><span class="ins-led ins-led--on"></span>Pipeline value</span><span class="ins-readout" data-to="38.4" data-pre="₹" data-suf="L" data-dec="1">₹38.4L</span><span class="ins-hint">+12.4% vs last month</span></div>
+<div class="ins-stat"><span class="ins-label"><span class="ins-led ins-led--ok"></span>Won this month</span><span class="ins-readout" data-to="12">12</span><span class="ins-hint">₹9.6L closed</span></div>
+<div class="ins-stat"><span class="ins-label"><span class="ins-led ins-led--ink"></span>AI replies sent</span><span class="ins-readout" data-to="1284" data-comma="1">1,284</span><span class="ins-hint">Avg reply in 42s</span></div>
+</div>
+<button class="ins-key ins-key--ghost ins-key--sm" id="replay" style="margin-top:8px">Replay count-up</button>
+</div>
+<script>
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function run(){document.querySelectorAll('[data-to]').forEach(el=>{const to=+el.dataset.to,d=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';const fmt=n=>pre+(el.dataset.comma?Math.round(n).toLocaleString('en-IN'):n.toFixed(d))+suf;if(R){el.textContent=fmt(to);return;}el.classList.remove('is-ticking');void el.offsetWidth;el.classList.add('is-ticking');const t0=performance.now(),D=900;(function f(now){const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(f);})(t0);});}
+run();document.getElementById('replay').addEventListener('click',run);
+</script>
+</body></html>

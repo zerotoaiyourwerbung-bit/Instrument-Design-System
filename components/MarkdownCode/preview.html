@@ -1,0 +1,15 @@
+<!-- @dsCard group="AI Chat" height=520 subtitle="Rendered answer with code block and copy" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div class="ins-md" style="max-width:640px"><h3>Webhook ko verify karo</h3><p>WhatsApp Cloud API har event par aapke server ko <code>POST</code> bhejta hai. Pehle signature check karo, phir hi payload process karo.</p>
+<div class="ins-code"><div class="ins-code__bar"><span>javascript</span><button class="ins-key ins-key--sm" id="cp" style="background:transparent;color:var(--chassis-ink);box-shadow:none;border-color:var(--chassis-muted);min-height:28px">Copy</button></div><pre id="src"><span class="c">// verify X-Hub-Signature-256</span>
+<span class="k">const</span> sig = req.headers[<span class="s">'x-hub-signature-256'</span>];
+<span class="k">const</span> ok = verify(req.rawBody, sig, APP_SECRET);
+<span class="k">if</span> (!ok) <span class="k">return</span> res.sendStatus(<span class="s">401</span>);</pre></div>
+<table style="margin-top:16px"><thead><tr><th>Status</th><th>Matlab</th></tr></thead><tbody><tr><td>200</td><td>Event mil gaya</td></tr><tr><td>401</td><td>Signature galat</td></tr></tbody></table></div>
+</div>
+<script>
+document.getElementById('cp').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('src').innerText);e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy',1200)};
+</script>
+</body></html>

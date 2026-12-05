@@ -1,0 +1,2 @@
+# Charts
+Hand drawn SVG, no chart library needed: `.ins-chart` with `.bar`, `.line`, `.area`, `.dot`, `.grid`, `.axis` classes, a donut from `stroke-dasharray` rings and a CSS funnel. Won/primary series is signal, comparison is chassis or dashed ink. Never encode meaning by colour alone: label the legend and add titles. For heavy analytics use a charting library and keep these tokens as its theme.

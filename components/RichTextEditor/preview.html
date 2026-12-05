@@ -1,0 +1,11 @@
+<!-- @dsCard group="Forms" height=420 subtitle="Toolbar and editable surface" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div class="ins-rte" style="max-width:720px"><div class="ins-rte__bar" role="toolbar" aria-label="Formatting" id="tb"><button data-c="bold" aria-label="Bold" aria-pressed="false"><b>B</b></button><button data-c="italic" aria-label="Italic" aria-pressed="false"><i>I</i></button><button data-c="underline" aria-label="Underline" aria-pressed="false"><u>U</u></button><i></i><button data-c="insertUnorderedList" aria-label="Bullets" aria-pressed="false">•</button><button data-c="insertOrderedList" aria-label="Numbers" aria-pressed="false">1.</button><button data-b="h3" aria-label="Heading">H</button><i></i><button data-c="removeFormat" aria-label="Clear">⌫</button></div><div class="ins-rte__area" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Editor" id="ed"><h3>Proposal for Sharma Textiles</h3><p>Hum aapke liye <b>WhatsApp automation</b> setup karenge.</p><ul><li>Lead capture</li><li>Auto follow-up</li></ul></div></div>
+</div>
+<script>
+const ed=document.getElementById('ed');document.querySelectorAll('#tb button').forEach(b=>b.onmousedown=e=>{e.preventDefault();if(b.dataset.c)document.execCommand(b.dataset.c);if(b.dataset.b)document.execCommand('formatBlock',false,b.dataset.b);up()});
+function up(){document.querySelectorAll('#tb [data-c]').forEach(b=>{if(['bold','italic','underline','insertUnorderedList','insertOrderedList'].includes(b.dataset.c))b.setAttribute('aria-pressed',document.queryCommandState(b.dataset.c))})}ed.onkeyup=ed.onmouseup=up;
+</script>
+</body></html>

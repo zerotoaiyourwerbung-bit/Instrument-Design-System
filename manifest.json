@@ -1,0 +1,452 @@
+{
+  "manifestVersion": 3,
+  "name": "Instrument Design System",
+  "namespace": "Instrument",
+  "files": [
+    "components/Accordion/README.md",
+    "components/AdminApp/README.md",
+    "components/AgentBuilder/README.md",
+    "components/AiChatApp/README.md",
+    "components/Alert/README.md",
+    "components/ArtifactPanel/README.md",
+    "components/AuthScreens/README.md",
+    "components/Avatar/README.md",
+    "components/Badge/README.md",
+    "components/Breadcrumb/README.md",
+    "components/Button/README.md",
+    "components/Calendar/README.md",
+    "components/Card/README.md",
+    "components/Charts/README.md",
+    "components/ChatThread/README.md",
+    "components/Checkbox/README.md",
+    "components/Citations/README.md",
+    "components/CommandPalette/README.md",
+    "components/CommentsThread/README.md",
+    "components/ConversationSidebar/README.md",
+    "components/CrmApp/README.md",
+    "components/DataTable/README.md",
+    "components/DatePicker/README.md",
+    "components/DealCard/README.md",
+    "components/DepthVsSolid/README.md",
+    "components/Drawer/README.md",
+    "components/DropdownMenu/README.md",
+    "components/EmptyState/README.md",
+    "components/FileUpload/README.md",
+    "components/FilterBar/README.md",
+    "components/FormLayout/README.md",
+    "components/Input/README.md",
+    "components/Kanban/README.md",
+    "components/Knob/README.md",
+    "components/LandingBlocks/README.md",
+    "components/Loader/README.md",
+    "components/MarkdownCode/README.md",
+    "components/MediaPlayer/README.md",
+    "components/Meter/README.md",
+    "components/Modal/README.md",
+    "components/ModelPicker/README.md",
+    "components/MotionLab/README.md",
+    "components/NotificationCenter/README.md",
+    "components/OtpInput/README.md",
+    "components/Pagination/README.md",
+    "components/PermissionsMatrix/README.md",
+    "components/Popover/README.md",
+    "components/PricingTable/README.md",
+    "components/Progress/README.md",
+    "components/PromptInput/README.md",
+    "components/Radio/README.md",
+    "components/Rating/README.md",
+    "components/RichTextEditor/README.md",
+    "components/Segmented/README.md",
+    "components/Select/README.md",
+    "components/SettingsLayout/README.md",
+    "components/Sidebar/README.md",
+    "components/Skeleton/README.md",
+    "components/Slider/README.md",
+    "components/Stat/README.md",
+    "components/Stepper/README.md",
+    "components/Tabs/README.md",
+    "components/TagInput/README.md",
+    "components/Textarea/README.md",
+    "components/Timeline/README.md",
+    "components/Toast/README.md",
+    "components/Toggle/README.md",
+    "components/ToolCall/README.md",
+    "components/Tooltip/README.md",
+    "components/TraceViewer/README.md",
+    "components/Tree/README.md",
+    "components/VoiceMode/README.md",
+    "components/WorkflowCanvas/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Accordion",
+      "group": "Display",
+      "summary": "Stacked disclosure rows inside one panel; height animates with a grid-rows transition."
+    },
+    {
+      "name": "AdminApp",
+      "group": "Examples",
+      "summary": "A complete backoffice screen: chassis navigation, breadcrumb and title, search, KPI readouts that count up, filter bar, a data table with row selection and a b…"
+    },
+    {
+      "name": "AgentBuilder",
+      "group": "Agents",
+      "summary": "Configuration screen for an AI agent: identity and live toggle, system prompt (mono), tool permissions as Checkbox rows, temperature Slider, guardrails, and an…"
+    },
+    {
+      "name": "AiChatApp",
+      "group": "Examples",
+      "summary": "A complete chat screen from the kit: ConversationSidebar, thread (user bubble, streaming reply with caret, tool call row, thinking bar), attachment chip, usage…"
+    },
+    {
+      "name": "Alert",
+      "group": "Feedback",
+      "summary": "Inline message in a recessed well led by a status LED: ok, warn, danger, signal."
+    },
+    {
+      "name": "ArtifactPanel",
+      "group": "AI Chat",
+      "summary": "Split view: conversation left, .ins-artifact right with a title bar (file name, version, Preview/Code Segmented, copy key)."
+    },
+    {
+      "name": "AuthScreens",
+      "group": "Layouts",
+      "summary": "Login, Signup and OTP verify share one .ins-auth card."
+    },
+    {
+      "name": "Avatar",
+      "group": "Display",
+      "summary": "Round plate with mono initials."
+    },
+    {
+      "name": "Badge",
+      "group": "Data",
+      "summary": "Badges are mono status chips with an LED whose colour carries the meaning."
+    },
+    {
+      "name": "Breadcrumb",
+      "group": "Navigation",
+      "summary": "Mono path, slash separators, last item bold and aria-current=\"page\"."
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Keys are buttons that physically travel: a 3px edge sits under each key and disappears when pressed."
+    },
+    {
+      "name": "Calendar",
+      "group": "Data",
+      "summary": "Month grid with day cells, event chips and a signal circle on today."
+    },
+    {
+      "name": "Card",
+      "group": "Display",
+      "summary": "General container: optional .ins-cardmedia, .ins-cardbody, .ins-card__foot."
+    },
+    {
+      "name": "Charts",
+      "group": "Data",
+      "summary": "Hand drawn SVG, no chart library needed: .ins-chart with .bar, .line, .area, .dot, .grid, .axis classes, a donut from stroke-dasharray rings and a CSS funnel."
+    },
+    {
+      "name": "ChatThread",
+      "group": "AI",
+      "summary": "The AI conversation: user messages in chassis bubbles, a scanning 'thinking' well, then the answer streams in word by word with a signal caret."
+    },
+    {
+      "name": "Checkbox",
+      "group": "Forms",
+      "summary": "A recessed 22px box with a hairline rim so it reads in every theme."
+    },
+    {
+      "name": "Citations",
+      "group": "AI Chat",
+      "summary": "Superscript .ins-cite chips inside the answer link to .ins-source cards listing title and domain."
+    },
+    {
+      "name": "CommandPalette",
+      "group": "Overlays",
+      "summary": "Global ⌘K surface: search box, grouped results, keyboard footer."
+    },
+    {
+      "name": "CommentsThread",
+      "group": "Collaboration",
+      "summary": "Avatar plus a bubble with a squared top-left corner, mono meta line, nested replies. @mentions are signal text."
+    },
+    {
+      "name": "ConversationSidebar",
+      "group": "AI Chat",
+      "summary": "Chassis rail for chat history: signal \"New chat\" key on top, groups labelled Today, Yesterday, Previous 7 days, titles truncated, active row raised."
+    },
+    {
+      "name": "CrmApp",
+      "group": "Examples",
+      "summary": "A complete, working CRM screen assembled only from Instrument components: the reference for how the pieces fit together."
+    },
+    {
+      "name": "DataTable",
+      "group": "Data",
+      "summary": "Ledger tables: mono uppercase headers on a sunken strip, hairline rows, right-aligned mono numbers."
+    },
+    {
+      "name": "DatePicker",
+      "group": "Forms",
+      "summary": "Month grid inside a panel."
+    },
+    {
+      "name": "DealCard",
+      "group": "Data",
+      "summary": "The CRM deal panel: name, value as a big readout, a win-probability meter and status badges."
+    },
+    {
+      "name": "DepthVsSolid",
+      "group": "Foundations",
+      "summary": "Instrument ships two finishes: Depth (subtle gradients, highlights, soft drops) and Solid (flat colours, hard edges only), each in light and dark."
+    },
+    {
+      "name": "Drawer",
+      "group": "Overlays",
+      "summary": "Right-anchored sheet for record detail, filters or edit flows."
+    },
+    {
+      "name": "DropdownMenu",
+      "group": "Overlays",
+      "summary": "A raised .ins-pop of .ins-menu__item rows with optional .ins-kbd shortcuts, group labels and separators."
+    },
+    {
+      "name": "EmptyState",
+      "group": "Feedback",
+      "summary": "Recessed well, raised icon plate, title, one sentence, up to two keys (primary last)."
+    },
+    {
+      "name": "FileUpload",
+      "group": "Forms",
+      "summary": ".ins-drop zone (click, keyboard or drag) plus .ins-file rows each with an .ins-bar progress."
+    },
+    {
+      "name": "FilterBar",
+      "group": "Data",
+      "summary": "Recessed strip of applied filters, each a removable key (\"Stage Proposal ×\"), plus an \"Add filter\" popover."
+    },
+    {
+      "name": "FormLayout",
+      "group": "Forms",
+      "summary": "Sections are a two column grid: title and description on the left (220px), fields on the right in a 2 column grid (.ins-form__full spans both)."
+    },
+    {
+      "name": "Input",
+      "group": "Forms",
+      "summary": "Text fields are wells pressed into the surface (sunken + shadow-recess), with a mono label above and a hint below."
+    },
+    {
+      "name": "Kanban",
+      "group": "Data",
+      "summary": "Columns are recessed wells, cards are raised keys."
+    },
+    {
+      "name": "Knob",
+      "group": "Forms",
+      "summary": "A rotary knob sets one bounded value (0 to 10, temperature, volume) with drag, scroll wheel or arrow keys."
+    },
+    {
+      "name": "LandingBlocks",
+      "group": "Marketing",
+      "summary": "Marketing building blocks: Hero (headline, subcopy, two keys, live readout panel), logo row, 3 up feature cards, testimonial, and a chassis Footer."
+    },
+    {
+      "name": "Loader",
+      "group": "Feedback",
+      "summary": "Three loaders: the signal sweep for unknown-length progress, the LED chase for an agent working, and the loading key for a pressed action."
+    },
+    {
+      "name": "MarkdownCode",
+      "group": "AI Chat",
+      "summary": "Typography for rendered model output: .ins-md for headings, paragraphs, inline code and tables; .ins-code for fenced blocks with a language label and copy key."
+    },
+    {
+      "name": "MediaPlayer",
+      "group": "Display",
+      "summary": "Chassis screen with a large play key, and a transport bar: play, recessed scrubber with signal fill, mono time and speed."
+    },
+    {
+      "name": "Meter",
+      "group": "Data",
+      "summary": "A segmented LED meter shows progress or probability in 8 to 10 discrete steps."
+    },
+    {
+      "name": "Modal",
+      "group": "Overlays",
+      "summary": "Centered dialog on a dimmed scrim."
+    },
+    {
+      "name": "ModelPicker",
+      "group": "AI Chat",
+      "summary": "Key that opens a list of models, each with a name, one line description and a segmented depth meter."
+    },
+    {
+      "name": "MotionLab",
+      "group": "Foundations",
+      "summary": "All six signature animations in one place, with a replay key."
+    },
+    {
+      "name": "NotificationCenter",
+      "group": "Feedback",
+      "summary": "Bell key with a pulsing LED for unread, opening a raised list."
+    },
+    {
+      "name": "OtpInput",
+      "group": "Forms",
+      "summary": "Six wells in Doto dot-matrix type."
+    },
+    {
+      "name": "Pagination",
+      "group": "Navigation",
+      "summary": "Square keys with ellipsis."
+    },
+    {
+      "name": "PermissionsMatrix",
+      "group": "Data",
+      "summary": "Capabilities down, roles across, a Checkbox in every cell."
+    },
+    {
+      "name": "Popover",
+      "group": "Overlays",
+      "summary": "Same raised surface as Dropdown but holds arbitrary content: forms, lists, previews."
+    },
+    {
+      "name": "PricingTable",
+      "group": "Marketing",
+      "summary": "Plan cards with a Doto price readout."
+    },
+    {
+      "name": "Progress",
+      "group": "Feedback",
+      "summary": "Linear .ins-bar (recessed track, signal fill) and circular .ins-ring with a Doto readout."
+    },
+    {
+      "name": "PromptInput",
+      "group": "AI",
+      "summary": "The message slot for AI chat: a recessed well with a mic key and a round signal send key."
+    },
+    {
+      "name": "Radio",
+      "group": "Forms",
+      "summary": "Exclusive choice."
+    },
+    {
+      "name": "Rating",
+      "group": "Forms",
+      "summary": "Five LEDs."
+    },
+    {
+      "name": "RichTextEditor",
+      "group": "Forms",
+      "summary": "Toolbar of 34px toggle keys over a contenteditable surface."
+    },
+    {
+      "name": "Segmented",
+      "group": "Actions",
+      "summary": "A segmented control picks one of 2 to 5 views; the chosen segment rises out of the recessed well."
+    },
+    {
+      "name": "Select",
+      "group": "Forms",
+      "summary": "Trigger is a recessed well with a chevron; the list is a raised .ins-pop of .ins-opt rows."
+    },
+    {
+      "name": "SettingsLayout",
+      "group": "Layouts",
+      "summary": "Two column shell: .ins-subnav (220px, active item solid chassis) and a content panel."
+    },
+    {
+      "name": "Sidebar",
+      "group": "Navigation",
+      "summary": "Chassis navigation: a dark hardware strip where the current page's LED lights up."
+    },
+    {
+      "name": "Skeleton",
+      "group": "Feedback",
+      "summary": "Sunken shapes with the same scan light as the AI thinking bar."
+    },
+    {
+      "name": "Slider",
+      "group": "Forms",
+      "summary": "Native range input, restyled as a fader: recessed groove, signal fill, raised square cap."
+    },
+    {
+      "name": "Stat",
+      "group": "Data",
+      "summary": "Stat panels show one KPI as a dot-matrix readout that counts up when it appears."
+    },
+    {
+      "name": "Stepper",
+      "group": "Navigation",
+      "summary": "Numbered steps joined by a rail."
+    },
+    {
+      "name": "Tabs",
+      "group": "Navigation",
+      "summary": "Underline tabs for switching panels of the same record."
+    },
+    {
+      "name": "TagInput",
+      "group": "Forms",
+      "summary": "Recessed field holding .ins-chip items plus a bare input."
+    },
+    {
+      "name": "Textarea",
+      "group": "Forms",
+      "summary": "Multi-line input."
+    },
+    {
+      "name": "Timeline",
+      "group": "Data",
+      "summary": "Vertical activity feed."
+    },
+    {
+      "name": "Toast",
+      "group": "Feedback",
+      "summary": "Toasts print out of a dark slot like a receipt, using a stepped reveal (dur-slow, ease-mech)."
+    },
+    {
+      "name": "Toggle",
+      "group": "Actions",
+      "summary": "A switch for instant on/off settings; the thumb springs across and its LED lights signal when on."
+    },
+    {
+      "name": "ToolCall",
+      "group": "AI",
+      "summary": "Tool-call rows show each action the agent takes: blinking amber while running, then a tick that draws itself and the time taken."
+    },
+    {
+      "name": "Tooltip",
+      "group": "Overlays",
+      "summary": "Short label for icon-only controls."
+    },
+    {
+      "name": "TraceViewer",
+      "group": "Agents",
+      "summary": "Waterfall for agent runs."
+    },
+    {
+      "name": "Tree",
+      "group": "Display",
+      "summary": "Nested list with a hairline rail per level and a rotating chevron."
+    },
+    {
+      "name": "VoiceMode",
+      "group": "AI Chat",
+      "summary": "Chassis stage with a waveform of signal bars, a large signal mic key and a live transcript line."
+    },
+    {
+      "name": "WorkflowCanvas",
+      "group": "Agents",
+      "summary": "Dotted recessed board with draggable .ins-node cards joined by bezier edges."
+    }
+  ],
+  "assetGroups": []
+}

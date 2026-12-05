@@ -1,0 +1,12 @@
+<!-- @dsCard group="AI Chat" height=400 subtitle="Choose a model with speed and depth meters" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}.ins-root{min-height:400px;box-sizing:border-box}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:400px;box-sizing:border-box;position:relative">
+<div class="ins-anchor" id="mp"><button class="ins-key" aria-haspopup="listbox" aria-expanded="false"><i class="ins-led ins-led--on"></i><span data-v>Sonnet</span> <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></button><div class="ins-pop ins-pop--up" style="width:340px;bottom:auto;top:calc(100% + 8px)" role="listbox" hidden></div></div>
+</div>
+<script>
+const M=[['Haiku','Fastest, for quick answers',2],['Sonnet','Balanced for everyday work',3],['Opus','Deepest reasoning',5]];const r=document.getElementById('mp'),b=r.querySelector('button'),p=r.querySelector('.ins-pop'),v=r.querySelector('[data-v]');let cur='Sonnet';
+function draw(){p.innerHTML=M.map(m=>'<button class="ins-model" role="option" aria-selected="'+(m[0]===cur)+'" data-m="'+m[0]+'"><span><b>'+m[0]+'</b><small>'+m[1]+'</small></span><span class="ins-meter ins-meter--sm" aria-label="Depth '+m[2]+' of 5">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=m[2]?'on':'')+'"></i>').join('')+'</span></button>').join('');p.querySelectorAll('.ins-model').forEach(x=>x.onclick=()=>{cur=x.dataset.m;v.textContent=cur;p.hidden=true;b.setAttribute('aria-expanded','false');draw()})}
+draw();p.hidden=false;b.setAttribute('aria-expanded','true');b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)};document.addEventListener('click',e=>{if(!r.contains(e.target)){p.hidden=true}});
+</script>
+</body></html>

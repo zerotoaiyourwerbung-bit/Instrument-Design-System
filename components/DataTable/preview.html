@@ -1,0 +1,17 @@
+<!-- @dsCard group="Data" height=320 subtitle="Ledger rows, mono numbers, new rows flash in" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%">
+<table class="ins-table" id="tb">
+<thead><tr><th scope="col">Company</th><th scope="col">Stage</th><th scope="col">Owner</th><th scope="col" class="num">Value</th></tr></thead>
+<tbody>
+<tr><td style="font-weight:600">Mehta Foods</td><td><span class="ins-badge"><span class="ins-led ins-led--warn"></span>Negotiation</span></td><td class="ins-muted">Yuvraj B.</td><td class="num">₹2,10,000</td></tr>
+<tr><td style="font-weight:600">Indore Dental Care</td><td><span class="ins-badge"><span class="ins-led"></span>Demo</span></td><td class="ins-muted">Rahul C.</td><td class="num">₹96,000</td></tr>
+<tr><td style="font-weight:600">Kapoor Realty</td><td><span class="ins-badge"><span class="ins-led ins-led--ok"></span>Qualified</span></td><td class="ins-muted">Rahul C.</td><td class="num">₹1,45,000</td></tr>
+</tbody></table>
+<button class="ins-key ins-key--sm" id="add" style="margin-top:14px">+ Add row</button>
+</div>
+<script>
+document.getElementById('add').onclick=()=>{const r=document.createElement('tr');r.className='is-new';r.innerHTML='<td style="font-weight:600">Jain Solar</td><td><span class="ins-badge ins-badge--solid"><span class="ins-led ins-led--on"></span>New lead</span></td><td class="ins-muted">AI agent</td><td class="num">₹3,20,000</td>';document.querySelector('#tb tbody').prepend(r);};
+</script>
+</body></html>

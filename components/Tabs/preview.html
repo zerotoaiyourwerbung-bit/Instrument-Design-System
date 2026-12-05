@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=300 subtitle="Signal underline that slides in" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div style="max-width:640px"><div class="ins-tabs" role="tablist" id="tb"><button class="ins-tab" role="tab" aria-selected="true" aria-controls="p1">Overview</button><button class="ins-tab" role="tab" aria-selected="false" aria-controls="p2">Activity <span class="ins-badge ins-badge--signal">12</span></button><button class="ins-tab" role="tab" aria-selected="false" aria-controls="p3">Files</button></div>
+<div class="ins-tabpanel" id="p1" role="tabpanel"><p style="margin:0;line-height:1.6">Sharma Textiles is in Proposal. Last contact 2 days ago on WhatsApp.</p></div><div class="ins-tabpanel" id="p2" role="tabpanel" hidden><p style="margin:0;line-height:1.6">12 events: 5 messages, 4 calls, 3 stage changes.</p></div><div class="ins-tabpanel" id="p3" role="tabpanel" hidden><p style="margin:0;line-height:1.6">2 files: quote-v2.pdf, gst-certificate.pdf</p></div></div>
+</div>
+<script>
+const tabs=[...document.querySelectorAll('.ins-tab')];function go(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j})}
+tabs.forEach((t,i)=>{t.onclick=()=>go(i);t.onkeydown=e=>{if(e.key==='ArrowRight'){go((i+1)%tabs.length);tabs[(i+1)%tabs.length].focus()}if(e.key==='ArrowLeft'){go((i-1+tabs.length)%tabs.length);tabs[(i-1+tabs.length)%tabs.length].focus()}}});go(0);
+</script>
+</body></html>

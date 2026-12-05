@@ -1,0 +1,10 @@
+<!-- @dsCard group="Overlays" height=320 subtitle="Anchored panel for richer content" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}.ins-root{min-height:320px;box-sizing:border-box}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:320px;box-sizing:border-box;position:relative">
+<div class="ins-anchor" id="pv"><button class="ins-key" aria-expanded="false">Assign owner</button><div class="ins-pop" hidden style="width:300px;padding:14px"><span class="ins-label">Assign to</span><div style="display:flex;flex-direction:column;gap:4px;margin-top:8px"><button class="ins-opt"><span class="ins-avatar ins-avatar--sm ins-avatar--ink">RC</span>Rahul Carpenter</button><button class="ins-opt"><span class="ins-avatar ins-avatar--sm">YB</span>Yuvraj Bokhre</button><button class="ins-opt"><span class="ins-avatar ins-avatar--sm">ZA</span>Zaid Ahmed</button></div><div class="ins-menu__sep"></div><label class="ins-check"><input type="checkbox" checked><span class="ins-check__box"></span>Notify on WhatsApp</label></div></div>
+</div>
+<script>
+const r=document.getElementById('pv'),b=r.querySelector('button'),p=r.querySelector('.ins-pop');b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)};document.addEventListener('click',e=>{if(!r.contains(e.target)){p.hidden=true;b.setAttribute('aria-expanded','false')}});document.onkeydown=e=>{if(e.key==='Escape'){p.hidden=true}};p.hidden=false;b.setAttribute('aria-expanded','true');r.querySelectorAll('.ins-opt').forEach(o=>o.onclick=()=>{b.textContent=o.textContent;p.hidden=true});
+</script>
+</body></html>

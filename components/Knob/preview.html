@@ -1,0 +1,18 @@
+<!-- @dsCard group="Forms" height=230 subtitle="Rotary control for one value. Drag, scroll or use arrow keys" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%">
+<div style="display:flex;gap:32px;align-items:center">
+<div class="ins-ticks" id="ticks"><button class="ins-knob" id="knob" role="slider" aria-label="AI creativity" aria-valuemin="0" aria-valuemax="10" aria-valuenow="6"><span class="ins-knob__cap" id="cap"></span></button></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span class="ins-label"><span class="ins-led ins-led--on"></span>AI creativity</span><span class="ins-readout" id="val">06</span><span class="ins-hint">0 = strict facts · 10 = bold ideas</span></div>
+</div>
+</div>
+<script>
+const t=document.getElementById('ticks'),k=document.getElementById('knob'),cap=document.getElementById('cap'),out=document.getElementById('val');let v=6;
+for(let i=0;i<=10;i++){const e=document.createElement('i');e.style.transform='rotate('+(-135+i*27)+'deg)';t.appendChild(e);}
+function set(n){v=Math.max(0,Math.min(10,n));cap.style.transform='rotate('+(-135+v*27)+'deg)';out.textContent=String(v).padStart(2,'0');k.setAttribute('aria-valuenow',v);t.querySelectorAll('i').forEach((e,i)=>e.classList.toggle('on',i<=v));}
+set(6);k.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowRight'){set(v+1);e.preventDefault();}if(e.key==='ArrowDown'||e.key==='ArrowLeft'){set(v-1);e.preventDefault();}});
+k.addEventListener('wheel',e=>{e.preventDefault();set(v+(e.deltaY<0?1:-1));},{passive:false});
+let sy=null,sv=0;k.addEventListener('pointerdown',e=>{sy=e.clientY;sv=v;k.setPointerCapture(e.pointerId);});k.addEventListener('pointermove',e=>{if(sy!==null)set(sv+Math.round((sy-e.clientY)/12));});k.addEventListener('pointerup',()=>sy=null);
+</script>
+</body></html>

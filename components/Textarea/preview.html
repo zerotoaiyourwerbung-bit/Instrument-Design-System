@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=250 subtitle="Multi-line well with live character count" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div class="ins-field" style="max-width:520px"><label class="ins-label" for="t">Internal note</label>
+<textarea id="t" class="ins-input ins-textarea" maxlength="200" placeholder="Customer ne kya bola? Next step kya hai?"></textarea>
+<span class="ins-count" id="c">0 / 200</span></div>
+</div>
+<script>
+const t=document.getElementById('t'),c=document.getElementById('c');t.oninput=()=>c.textContent=t.value.length+' / 200';
+</script>
+</body></html>

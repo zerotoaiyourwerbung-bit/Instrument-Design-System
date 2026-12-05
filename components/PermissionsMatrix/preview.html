@@ -1,0 +1,10 @@
+<!-- @dsCard group="Data" height=360 subtitle="Roles by capability, checkbox grid" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div class="ins-panel" style="max-width:720px;padding:8px 8px 16px"><table class="ins-matrix"><thead><tr><th>Capability</th><th>Admin</th><th>Manager</th><th>Agent</th><th>Viewer</th></tr></thead><tbody id="mx"></tbody></table></div>
+</div>
+<script>
+const R=[['View deals',1,1,1,1],['Create and edit deals',1,1,1,0],['Delete deals',1,1,0,0],['Export data',1,1,0,0],['Manage billing',1,0,0,0],['Manage users',1,0,0,0]];document.getElementById('mx').innerHTML=R.map(r=>'<tr><td>'+r[0]+'</td>'+r.slice(1).map((v,i)=>'<td><label class="ins-check"><input type="checkbox" '+(v?'checked':'')+(i===0?' disabled':'')+' aria-label="'+r[0]+'"><span class="ins-check__box"></span></label></td>').join('')+'</tr>').join('');
+</script>
+</body></html>

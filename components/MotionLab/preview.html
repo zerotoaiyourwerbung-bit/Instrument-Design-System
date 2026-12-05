@@ -1,0 +1,22 @@
+<!-- @dsCard group="Foundations" height=420 subtitle="Every signature animation, with replay" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div class="ins-panel ins-panel--tight" style="display:flex;flex-direction:column;gap:12px"><span class="ins-label">01 · Key travel</span><div><button class="ins-key ins-key--signal">Press me</button></div><span class="ins-hint">3px down in 80ms, edge disappears</span></div>
+<div class="ins-panel ins-panel--tight" style="display:flex;flex-direction:column;gap:12px"><span class="ins-label">02 · Meter fill</span><div class="ins-meter" id="mf" aria-hidden="true"></div><span class="ins-hint">Segments light one by one, 70ms apart</span></div>
+<div class="ins-panel ins-panel--tight" style="display:flex;flex-direction:column;gap:12px"><span class="ins-label">03 · Readout count</span><span class="ins-readout" id="rc">0</span><span class="ins-hint">Dot-matrix counts up with a flicker</span></div>
+<div class="ins-panel ins-panel--tight" style="display:flex;flex-direction:column;gap:12px"><span class="ins-label">04 · AI scan</span><div class="ins-thinking">Thinking…</div><span class="ins-hint">A signal glow sweeps the well</span></div>
+<div class="ins-panel ins-panel--tight" style="display:flex;flex-direction:column;gap:12px"><span class="ins-label">05 · Tool done</span><div class="ins-tool" id="td"></div><span class="ins-hint">Blinking amber, then a drawn tick</span></div>
+<div class="ins-panel ins-panel--tight" style="display:flex;flex-direction:column;gap:12px"><span class="ins-label">06 · Live LED</span><div style="display:flex;gap:16px;align-items:center"><span class="ins-led ins-led--on ins-led--pulse"></span><span class="ins-chase" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><span class="ins-hint">Pulse for live, chase for working</span></div>
+</div>
+<button class="ins-key ins-key--sm" id="rp" style="margin-top:14px">Replay all</button>
+</div>
+<script>
+const TK='<svg class="ins-tool__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>';
+function run(){const mf=document.getElementById('mf');mf.classList.remove('is-filling');mf.innerHTML='';for(let i=0;i<10;i++){const s=document.createElement('i');if(i<8)s.className='on';s.style.setProperty('--i',i);mf.appendChild(s);}void mf.offsetWidth;mf.classList.add('is-filling');
+const rc=document.getElementById('rc');rc.classList.remove('is-ticking');void rc.offsetWidth;rc.classList.add('is-ticking');const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/900);rc.textContent=Math.round(1284*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(f);})(t0);
+const td=document.getElementById('td');td.innerHTML='<span class="ins-led ins-led--warn ins-led--blink"></span><span class="ins-tool__name">crm.get_deal()</span><span class="ins-tool__time">…</span>';setTimeout(()=>{td.innerHTML=TK+'<span class="ins-tool__name">crm.get_deal()</span><span class="ins-tool__time">120ms</span>';},1100);}
+run();document.getElementById('rp').onclick=run;
+</script>
+</body></html>

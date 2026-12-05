@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=150 subtitle="Keys with a chassis current page" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div class="ins-pager" id="pg" role="navigation" aria-label="Pagination"></div><p class="ins-hint" style="margin-top:14px" id="pi"></p>
+</div>
+<script>
+const el=document.getElementById('pg'),pi=document.getElementById('pi');let cur=4;const N=24;function draw(){const pages=[];const add=n=>pages.push(n);add(1);if(cur>3)add('…');for(let i=Math.max(2,cur-1);i<=Math.min(N-1,cur+1);i++)add(i);if(cur<N-2)add('…');add(N);
+el.innerHTML='<button data-p="'+(cur-1)+'" '+(cur===1?'disabled':'')+' aria-label="Previous">‹</button>'+pages.map(p=>p==='…'?'<span class="ins-pager__gap">…</span>':'<button data-p="'+p+'" '+(p===cur?'aria-current="page"':'')+'>'+p+'</button>').join('')+'<button data-p="'+(cur+1)+'" '+(cur===N?'disabled':'')+' aria-label="Next">›</button>';
+el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{cur=+b.dataset.p;draw()});pi.textContent='Showing '+((cur-1)*20+1)+' to '+Math.min(cur*20,478)+' of 478 leads'}draw();
+</script>
+</body></html>

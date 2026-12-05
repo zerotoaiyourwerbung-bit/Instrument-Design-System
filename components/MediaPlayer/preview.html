@@ -1,0 +1,12 @@
+<!-- @dsCard group="Display" height=420 subtitle="Video and audio transport bar" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div class="ins-player" style="max-width:640px"><div class="ins-player__screen"><button class="ins-mic" id="pp" aria-label="Play" style="width:72px;height:72px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></svg></button></div><div class="ins-player__bar"><button class="ins-key ins-key--sm ins-key--round" id="p2" style="width:36px" aria-label="Play"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></svg></button><div class="ins-scrub" id="sb" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></div><span class="ins-time" id="tm">0:00 / 2:30</span><button class="ins-key ins-key--sm" id="sp">1x</button></div></div>
+</div>
+<script>
+let p=0,pl=false,t,sp=1;const sb=document.getElementById('sb'),tm=document.getElementById('tm');const F=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function draw(){sb.style.setProperty('--p',p+'%');sb.setAttribute('aria-valuenow',Math.round(p));tm.textContent=F(p*1.5)+' / 2:30'}function tg(){pl=!pl;[document.getElementById('pp'),document.getElementById('p2')].forEach(b=>b.setAttribute('aria-label',pl?'Pause':'Play'));clearInterval(t);if(pl)t=setInterval(()=>{p+=0.5*sp;if(p>=100){p=100;pl=false;clearInterval(t)}draw()},100)}
+document.getElementById('pp').onclick=tg;document.getElementById('p2').onclick=tg;sb.onclick=e=>{const r=sb.getBoundingClientRect();p=(e.clientX-r.left)/r.width*100;draw()};document.getElementById('sp').onclick=e=>{sp=sp===1?1.5:sp===1.5?2:1;e.target.textContent=sp+'x'};draw();
+</script>
+</body></html>

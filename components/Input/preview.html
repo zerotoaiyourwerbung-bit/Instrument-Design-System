@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=230 subtitle="Fields pressed into the surface" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:720px">
+<div class="ins-field"><label class="ins-label" for="f1">Company</label><input class="ins-input" id="f1" placeholder="Sharma Textiles"><span class="ins-hint">As it appears on the GST invoice</span></div>
+<div class="ins-field"><label class="ins-label" for="f2">Deal value</label><input class="ins-input" id="f2" value="₹4,80,000" style="font-family:var(--font-mono);font-weight:700"><span class="ins-hint"><span class="ins-led ins-led--ok"></span>Within budget</span></div>
+<div class="ins-field is-error"><label class="ins-label" for="f3">WhatsApp number</label><input class="ins-input" id="f3" value="98260 1234" aria-invalid="true" aria-describedby="e3"><span class="ins-hint" id="e3"><span class="ins-led ins-led--danger"></span>Enter all 10 digits</span></div>
+<div class="ins-field"><label class="ins-label" for="f4">Notes</label><input class="ins-input" id="f4" placeholder="Kuch bhi likho…"><span class="ins-hint">Hindi and English both work</span></div>
+</div>
+</div>
+</body></html>

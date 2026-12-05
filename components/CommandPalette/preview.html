@@ -1,0 +1,14 @@
+<!-- @dsCard group="Overlays" height=520 subtitle="Cmd+K search and run" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}.ins-root{min-height:520px;box-sizing:border-box}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:520px;box-sizing:border-box;position:relative">
+<button class="ins-key" id="ok">Open palette <span class="ins-kbd">⌘K</span></button><div class="ins-scrim" id="sc" hidden style="align-items:start;padding-top:60px"><div class="ins-cmd" role="dialog" aria-label="Command palette"><div class="ins-cmd__input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Search deals, people or run a command…" aria-label="Search"><span class="ins-kbd">esc</span></div><div class="ins-cmd__list" id="ls"></div><div class="ins-cmd__foot"><span><i class="ins-kbd">↑</i><i class="ins-kbd">↓</i> move</span><span><i class="ins-kbd">↵</i> run</span></div></div></div>
+</div>
+<script>
+const sc=document.getElementById('sc'),q=document.getElementById('q'),ls=document.getElementById('ls');const all=[['Create deal','New',"plus"],['Import contacts from CSV','New','upload'],['Go to Pipeline','Go','grid'],['Go to Reports','Go','chart'],['Open Sharma Textiles','Deals','user'],['Open Patel Agro','Deals','user'],['Ask the AI assistant','AI','bolt'],['Switch to dark theme','Settings','cog']];let idx=0,cur=all;
+function draw(){ls.innerHTML='';let g='';cur.forEach((c,i)=>{if(c[1]!==g){g=c[1];ls.insertAdjacentHTML('beforeend','<div class="ins-label ins-menu__label">'+g+'</div>')}const b=document.createElement('button');b.className='ins-opt'+(i===idx?' is-active':'');b.textContent=c[0];b.onclick=close;ls.appendChild(b)})}
+function open(nf){sc.hidden=false;q.value='';cur=all;idx=0;draw();if(nf!==1)q.focus()}function close(){sc.hidden=true}
+q.oninput=()=>{cur=all.filter(c=>c[0].toLowerCase().includes(q.value.toLowerCase()));idx=0;draw()};q.onkeydown=e=>{if(e.key==='ArrowDown'){idx=Math.min(idx+1,cur.length-1);draw()}if(e.key==='ArrowUp'){idx=Math.max(idx-1,0);draw()}if(e.key==='Enter')close()};
+document.getElementById('ok').onclick=()=>open();open(1);sc.onclick=e=>{if(e.target===sc)close()};document.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();open()}if(e.key==='Escape')close()};
+</script>
+</body></html>

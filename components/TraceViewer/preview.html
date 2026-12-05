@@ -1,0 +1,11 @@
+<!-- @dsCard group="Agents" height=420 width=950 subtitle="Waterfall of LLM and tool spans" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div class="ins-panel" style="max-width:900px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:14px"><b>Run #4821</b><span class="ins-badge ins-badge--signal">Success</span><span class="ins-usage" style="margin-left:auto"><span>5.8s total</span><span>3,240 tokens</span><span>₹0.42</span></span></div><hr class="ins-divider"><div class="ins-trace" id="tr"></div></div>
+</div>
+<script>
+const S=[['agent.run',0,100,'5.8s',''],['llm.plan (sonnet)',2,24,'1.4s','llm'],['crm.lookup_contact',27,10,'0.6s',''],['llm.draft_reply (sonnet)',38,36,'2.1s','llm'],['whatsapp.send_template',76,16,'0.9s',''],['analytics.log',93,6,'0.3s','']];
+document.getElementById('tr').innerHTML=S.map((s,i)=>'<div class="ins-trace__row"><span class="ins-trace__name" style="padding-left:'+(i?18:0)+'px"><i class="ins-led '+(s[4]?'ins-led--on':'ins-led--ink')+'"></i>'+s[0]+'</span><div class="ins-trace__lane"><i class="ins-trace__span '+(s[4]?'ins-trace__span--llm':'')+'" style="--s:'+s[1]+'%;--w:'+s[2]+'%"></i></div><span class="ins-trace__t">'+s[3]+'</span></div>').join('');
+</script>
+</body></html>

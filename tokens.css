@@ -1,0 +1,275 @@
+/* Instrument Design System — generated from tokens.json */
+:root, [data-theme="depth"] {
+  --bg: #e9e7e2; /* Page background behind panels. */
+  --bg-top: #f1efea; /* Top stop of the page gradient. Equals bg in Solid themes. */
+  --panel: #f5f4f0; /* Cards, panels, table bodies. Ink and ink-muted sit on it. */
+  --panel-top: #fbfaf7; /* Top stop of the panel gradient (Depth). Equals panel in Solid. */
+  --panel-bottom: #efede8; /* Bottom stop of the panel gradient (Depth). Equals panel in Solid. */
+  --sunken: #e4e1da; /* Recessed wells: inputs, prompt slot, tool-call logs. */
+  --rule: #e1ded7; /* Hairline dividers inside panels and table rows. */
+  --rule-strong: #cfcbc3; /* Key edges, secondary button borders, dashed separators. */
+  --ink: #1a1a18; /* Primary text on bg, panel and sunken. Also the light-theme focus ring. */
+  --ink-muted: #66635b; /* Secondary text, labels, meta. Passes 4.5:1 on panel, sunken and bg. */
+  --chassis: #222220; /* Dark hardware surfaces: sidebar, user chat bubble, HOT badge. */
+  --chassis-top: #2c2c29; /* Top stop of the chassis gradient (Depth). */
+  --chassis-raised: #2e2e2b; /* Active nav item and raised wells on chassis. */
+  --chassis-ink: #d6d3cb; /* Text on chassis. */
+  --chassis-muted: #a19d93; /* Section labels and counts on chassis. */
+  --signal: #ff5b1f; /* The one signal colour: primary keys, lit LEDs, send button. Text on it uses signal-ink. */
+  --signal-top: #ff7a3d; /* Top stop of the signal-key gradient (Depth). */
+  --signal-bottom: #f2490d; /* Bottom stop of the signal-key gradient (Depth). signal-ink passes 4.7:1 on it. */
+  --signal-edge: #b8390c; /* Bottom edge under a signal key, the part that travels when pressed. */
+  --signal-ink: #1a1a18; /* Text and icons on signal surfaces. Never white on signal. */
+  --signal-text: #ad370b; /* Signal used as text or icon on panel (4.5:1+). */
+  --signal-halo: rgba(255,91,31,0.22); /* Ring around a lit LED dot. */
+  --led-off: #dcd8cf; /* Unlit meter segments and LEDs. Decorative only, never carries text. */
+  --ok: #23803a; /* Success LEDs and text: won, done, online. */
+  --warn: #8a5a00; /* Warning text and running tool calls. */
+  --danger: #b42318; /* Errors and destructive actions. */
+  --info: #2459c4; /* Neutral information, links inside long text. */
+  --focus: #1a1a18; /* 2px focus ring with 2px offset on every interactive element. */
+  --shadow-panel: inset 0 1px 0 #ffffff, 0 1px 0 #cfcbc3, 0 4px 14px rgba(0,0,0,0.06); /* Panels and cards. Depth adds a top highlight and soft drop; Solid keeps only the edge. */
+  --shadow-key: inset 0 1px 0 #ffffff, 0 3px 0 #c9c5bb; /* Secondary keys: the 3px edge the key travels into when pressed. */
+  --shadow-key-signal: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 0 #b8390c; /* Signal (primary) keys. */
+  --shadow-recess: inset 0 2px 4px rgba(0,0,0,0.08); /* Inputs and wells pressed into the surface. */
+  --shadow-pop: 0 1px 0 #cfcbc3, 0 12px 32px rgba(0,0,0,0.14); /* Toasts, menus and popovers. */
+}
+[data-theme="solid"] {
+  --bg: #e9e7e2;
+  --bg-top: #e9e7e2;
+  --panel: #f5f4f0;
+  --panel-top: #f5f4f0;
+  --panel-bottom: #f5f4f0;
+  --sunken: #e4e1da;
+  --rule: #e1ded7;
+  --rule-strong: #cfcbc3;
+  --ink: #1a1a18;
+  --ink-muted: #66635b;
+  --chassis: #222220;
+  --chassis-top: #222220;
+  --chassis-raised: #2e2e2b;
+  --chassis-ink: #d6d3cb;
+  --chassis-muted: #a19d93;
+  --signal: #ff5b1f;
+  --signal-top: #ff5b1f;
+  --signal-bottom: #ff5b1f;
+  --signal-edge: #b8390c;
+  --signal-ink: #1a1a18;
+  --signal-text: #ad370b;
+  --signal-halo: rgba(255,91,31,0.22);
+  --led-off: #dcd8cf;
+  --ok: #23803a;
+  --warn: #8a5a00;
+  --danger: #b42318;
+  --info: #2459c4;
+  --focus: #1a1a18;
+  --shadow-panel: 0 1px 0 #cfcbc3;
+  --shadow-key: 0 3px 0 #c9c5bb;
+  --shadow-key-signal: 0 3px 0 #b8390c;
+  --shadow-recess: inset 0 0 0 1px #cfcbc3;
+  --shadow-pop: 0 1px 0 #cfcbc3, 0 0 0 1px #cfcbc3;
+}
+[data-theme="dark"] {
+  --bg: #161615;
+  --bg-top: #1e1e1c;
+  --panel: #222220;
+  --panel-top: #2a2a27;
+  --panel-bottom: #1d1d1b;
+  --sunken: #121211;
+  --rule: #33332f;
+  --rule-strong: #45443f;
+  --ink: #f2f0ea;
+  --ink-muted: #a9a59b;
+  --chassis: #0e0e0d;
+  --chassis-top: #181817;
+  --chassis-raised: #1c1c1a;
+  --chassis-ink: #d6d3cb;
+  --chassis-muted: #a19d93;
+  --signal: #ff5b1f;
+  --signal-top: #ff7a3d;
+  --signal-bottom: #f2490d;
+  --signal-edge: #9a2f08;
+  --signal-ink: #1a1a18;
+  --signal-text: #ff7a3d;
+  --signal-halo: rgba(255,91,31,0.22);
+  --led-off: #3a3a36;
+  --ok: #5cc977;
+  --warn: #f2b84b;
+  --danger: #ff7b72;
+  --info: #86a8ff;
+  --focus: #ff5b1f;
+  --shadow-panel: inset 0 1px 0 rgba(255,255,255,0.06), 0 1px 0 #000000, 0 6px 18px rgba(0,0,0,0.35);
+  --shadow-key: inset 0 1px 0 rgba(255,255,255,0.08), 0 3px 0 #0b0b0a;
+  --shadow-key-signal: inset 0 1px 0 rgba(255,255,255,0.3), 0 3px 0 #9a2f08;
+  --shadow-recess: inset 0 2px 5px rgba(0,0,0,0.5);
+  --shadow-pop: 0 1px 0 #000000, 0 16px 40px rgba(0,0,0,0.5);
+}
+[data-theme="dark-solid"] {
+  --bg: #161615;
+  --bg-top: #161615;
+  --panel: #222220;
+  --panel-top: #222220;
+  --panel-bottom: #222220;
+  --sunken: #121211;
+  --rule: #33332f;
+  --rule-strong: #45443f;
+  --ink: #f2f0ea;
+  --ink-muted: #a9a59b;
+  --chassis: #0e0e0d;
+  --chassis-top: #0e0e0d;
+  --chassis-raised: #1c1c1a;
+  --chassis-ink: #d6d3cb;
+  --chassis-muted: #a19d93;
+  --signal: #ff5b1f;
+  --signal-top: #ff5b1f;
+  --signal-bottom: #ff5b1f;
+  --signal-edge: #9a2f08;
+  --signal-ink: #1a1a18;
+  --signal-text: #ff7a3d;
+  --signal-halo: rgba(255,91,31,0.22);
+  --led-off: #3a3a36;
+  --ok: #5cc977;
+  --warn: #f2b84b;
+  --danger: #ff7b72;
+  --info: #86a8ff;
+  --focus: #ff5b1f;
+  --shadow-panel: 0 1px 0 #000000;
+  --shadow-key: 0 3px 0 #0b0b0a;
+  --shadow-key-signal: 0 3px 0 #9a2f08;
+  --shadow-recess: inset 0 0 0 1px #45443f;
+  --shadow-pop: 0 0 0 1px #45443f;
+}
+:root {
+  --space-0-5: 2px; /* Hairline gaps between meter segments. */
+  --space-1: 4px; /* LED-to-label gap, tight stacks. */
+  --space-2: 8px; /* Inside chips and badges. */
+  --space-3: 12px; /* Gap between keys in a row. */
+  --space-4: 16px; /* Panel gaps, stat padding. */
+  --space-5: 20px; /* Section gaps inside a page. */
+  --space-6: 24px; /* Card padding. */
+  --space-8: 32px; /* Page side padding. */
+  --space-10: 40px; /* Large section breaks. */
+  --space-12: 48px; /* Hero spacing. */
+  --radius-xs: 3px; /* Meter segments, tiny chips. */
+  --radius-sm: 6px; /* Badges, code wells. */
+  --radius-md: 10px; /* Keys (buttons), inputs, nav items. */
+  --radius-lg: 14px; /* Stat panels, tables. */
+  --radius-xl: 16px; /* Feature cards, chat panel. */
+  --radius-round: 999px; /* LEDs, knobs, avatars, send key. */
+  --dur-press: 80ms; /* Key travel down and back. */
+  --dur-quick: 160ms; /* Hover, LED on/off, toggles. */
+  --dur-base: 240ms; /* Panels, menus, tool-call state changes. */
+  --dur-slow: 420ms; /* Toast print-out, meter fill sweep. */
+  --dur-count: 900ms; /* Dot-matrix readout counting up. */
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1); /* Default: things settle into place. */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* Toggle thumbs and knobs: slight overshoot like a detent. */
+  --ease-mech: steps(10, end); /* Mechanical stepping: meter fills, counters. */
+  --font-sans: "Archivo", "Mukta", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-dot: "Doto", "JetBrains Mono", monospace;
+  --font-deva: "Mukta", "Archivo", sans-serif;
+  --text-display: 800 48px/52px var(--font-sans); /* Marketing heroes and empty states. */
+  --text-h1: 800 34px/40px var(--font-sans); /* Page titles. */
+  --text-h2: 700 24px/30px var(--font-sans); /* Card and section titles. */
+  --text-h3: 700 18px/24px var(--font-sans); /* Panel headers. */
+  --text-body-lg: 400 16px/26px var(--font-sans); /* Long reading, AI answers. */
+  --text-body: 400 14px/22px var(--font-sans); /* Default UI text. */
+  --text-body-strong: 600 14px/22px var(--font-sans); /* Buttons, row titles. */
+  --text-small: 500 12px/18px var(--font-sans); /* Meta, hints, captions. */
+  --text-label: 500 11px/14px var(--font-mono); /* Uppercase channel labels above values. Always paired with an LED dot or a value. */
+  --text-code: 400 13px/20px var(--font-mono); /* Tool calls, IDs, logs. */
+  --text-readout: 800 40px/40px var(--font-dot); /* Dot-matrix KPI values. Numbers only. */
+  --text-readout-xl: 800 56px/56px var(--font-dot); /* Hero numbers: deal value, big counters. */
+  --text-deva-body: 400 15px/27px var(--font-deva); /* Devanagari text gets +10% line height for matras. */
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 52px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.h1 {
+  font-family: var(--font-sans);
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.h2 {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.h3 {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.readout {
+  font-family: var(--font-dot);
+  font-size: 40px;
+  line-height: 40px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.readout-xl {
+  font-family: var(--font-dot);
+  font-size: 56px;
+  line-height: 56px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.deva-body {
+  font-family: var(--font-deva);
+  font-size: 15px;
+  line-height: 27px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

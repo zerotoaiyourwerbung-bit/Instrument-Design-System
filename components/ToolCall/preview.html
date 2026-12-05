@@ -1,0 +1,13 @@
+<!-- @dsCard group="AI" height=200 subtitle="Running, then done with a drawn tick" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:520px" id="tools"></div>
+<button class="ins-key ins-key--ghost ins-key--sm" id="rp" style="margin-top:10px">Run again</button>
+</div>
+<script>
+const T=[['crm.get_deal("0142")','120ms'],['whatsapp.history(+91 98260…)','340ms'],['calendar.free_slots("Thu")','210ms']];const TK='<svg class="ins-tool__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>';
+function run(){const box=document.getElementById('tools');box.innerHTML='';T.forEach((t,i)=>{const r=document.createElement('div');r.className='ins-tool';r.innerHTML='<span class="ins-led ins-led--warn ins-led--blink"></span><span class="ins-tool__name">'+t[0]+'</span><span class="ins-tool__time">running…</span>';box.appendChild(r);setTimeout(()=>{r.innerHTML=TK+'<span class="ins-tool__name">'+t[0]+'</span><span class="ins-tool__time">'+t[1]+'</span>';},900+i*650);});}
+run();document.getElementById('rp').onclick=run;
+</script>
+</body></html>

@@ -1,0 +1,11 @@
+<!-- @dsCard group="Forms" height=200 subtitle="Chips you can add and remove" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div class="ins-field" style="max-width:520px"><span class="ins-label">Lead tags</span><div class="ins-chips" id="ch"><input id="ci" placeholder="Type and press Enter" aria-label="Add tag"></div><span class="ins-hint">Backspace removes the last tag</span></div>
+</div>
+<script>
+const ch=document.getElementById('ch'),ci=document.getElementById('ci');function add(t){const c=document.createElement('span');c.className='ins-chip';c.innerHTML=t+'<button aria-label="Remove '+t+'">×</button>';c.querySelector('button').onclick=()=>c.remove();ch.insertBefore(c,ci)}
+['Hot lead','Indore','Textile'].forEach(add);ci.onkeydown=e=>{if(e.key==='Enter'&&ci.value.trim()){add(ci.value.trim());ci.value=''}if(e.key==='Backspace'&&!ci.value&&ch.querySelector('.ins-chip:last-of-type'))[...ch.querySelectorAll('.ins-chip')].pop().remove()};
+</script>
+</body></html>

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Display" height=330 subtitle="One-at-a-time disclosure" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div class="ins-acc" style="max-width:600px" id="ac"></div>
+</div>
+<script>
+const Q=[['Kya WhatsApp API alag se lena padega?','Haan, Meta ka official WABA number chahiye. Hum setup mein help karte hain.'],['Data kahan store hota hai?','Aapke apne server par, self-hosted. Hum kuch copy nahi karte.'],['Kitne users add kar sakte hain?','Starter mein 3, Growth mein 10, Scale mein unlimited.']];const a=document.getElementById('ac');
+Q.forEach((q,i)=>{a.insertAdjacentHTML('beforeend','<div class="ins-acc__item"><button class="ins-acc__head" aria-expanded="'+(i===0)+'">'+q[0]+'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6l5 5 5-5"/></svg></button><div class="ins-acc__panel"><div><p>'+q[1]+'</p></div></div></div>')});
+a.querySelectorAll('.ins-acc__head').forEach(h=>h.onclick=()=>{const o=h.getAttribute('aria-expanded')==='true';a.querySelectorAll('.ins-acc__head').forEach(x=>x.setAttribute('aria-expanded','false'));h.setAttribute('aria-expanded',!o)});
+</script>
+</body></html>

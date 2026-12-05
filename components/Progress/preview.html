@@ -1,0 +1,11 @@
+<!-- @dsCard group="Feedback" height=200 subtitle="Bar and ring with dot-matrix value" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div style="display:flex;gap:40px;align-items:center"><div class="ins-ring" id="rg"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44"/></svg><b id="rv">0</b></div><div style="flex:1;max-width:320px;display:flex;flex-direction:column;gap:12px"><span class="ins-label">Import</span><div class="ins-bar" id="br" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><button class="ins-key ins-key--sm" id="go" style="align-self:flex-start">Run again</button></div></div>
+</div>
+<script>
+const rg=document.getElementById('rg'),rv=document.getElementById('rv'),br=document.getElementById('br');function set(v){rg.querySelector('.fg').style.setProperty('--v',v);rv.textContent=Math.round(v);br.style.setProperty('--v',v+'%');br.setAttribute('aria-valuenow',Math.round(v))}
+function run(){let v=0;set(0);const t=setInterval(()=>{v+=7+Math.random()*9;if(v>=100){v=100;clearInterval(t)}set(v)},300)}document.getElementById('go').onclick=run;run();
+</script>
+</body></html>

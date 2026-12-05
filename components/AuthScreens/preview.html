@@ -1,0 +1,13 @@
+<!-- @dsCard group="Layouts" height=560 subtitle="Login, signup and OTP in one card" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div style="display:flex;justify-content:center"><div class="ins-auth" id="au"></div></div>
+</div>
+<script>
+const au=document.getElementById('au');const v={login:'<span class="ins-led ins-led--on" style="align-self:flex-start"></span><h2>Welcome back</h2><div class="ins-field"><label class="ins-label" for="e">Email</label><input class="ins-input" id="e" type="email" placeholder="you@company.in"></div><div class="ins-field"><label class="ins-label" for="p">Password</label><input class="ins-input" id="p" type="password" placeholder="••••••••"></div><button class="ins-key ins-key--signal ins-key--lg" data-to="otp">Sign in</button><div class="ins-or">OR</div><button class="ins-key">Continue with Google</button><p class="ins-hint" style="margin:0">New here? <a href="#" data-to="signup" style="color:var(--ink)">Create an account</a></p>',
+signup:'<h2>Create your workspace</h2><div class="ins-field"><label class="ins-label" for="s1">Company</label><input class="ins-input" id="s1"></div><div class="ins-field"><label class="ins-label" for="s2">Work email</label><input class="ins-input" id="s2" type="email"></div><label class="ins-check"><input type="checkbox"><span class="ins-check__box"></span>I agree to the terms</label><button class="ins-key ins-key--signal ins-key--lg" data-to="otp">Create account</button><p class="ins-hint" style="margin:0">Have an account? <a href="#" data-to="login" style="color:var(--ink)">Sign in</a></p>',
+otp:'<h2>Check your WhatsApp</h2><p class="ins-hint" style="margin:0">We sent a 6 digit code to 98260 xxxxx.</p><div class="ins-otp"><input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"></div><button class="ins-key ins-key--signal ins-key--lg" data-to="login">Verify</button><button class="ins-key ins-key--ghost ins-key--sm">Resend code</button>'};
+function go(k){au.innerHTML=v[k];au.querySelectorAll('[data-to]').forEach(b=>b.onclick=e=>{e.preventDefault();go(b.dataset.to)});const o=[...au.querySelectorAll('.ins-otp input')];o.forEach((x,i)=>x.oninput=()=>{if(x.value&&o[i+1])o[i+1].focus()})}go('login');
+</script>
+</body></html>

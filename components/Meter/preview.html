@@ -1,0 +1,17 @@
+<!-- @dsCard group="Data" height=200 subtitle="Segmented LED bar for progress and probability" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%">
+<div style="display:flex;flex-direction:column;gap:18px;max-width:560px">
+<div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between" class="ins-label"><span>Win probability</span><span id="pct">72%</span></div>
+<div class="ins-meter" id="m" role="meter" aria-label="Win probability" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="ins-label">Agent load · small</span><div class="ins-meter ins-meter--sm" id="m2" aria-hidden="true"></div></div>
+<div style="display:flex;gap:10px"><button class="ins-key ins-key--sm" id="dn">− 10%</button><button class="ins-key ins-key--sm" id="up">+ 10%</button><button class="ins-key ins-key--ghost ins-key--sm" id="rp">Replay fill</button></div>
+</div>
+</div>
+<script>
+let v=7;function draw(el,n,total,anim){el.innerHTML='';el.classList.remove('is-filling');for(let i=0;i<total;i++){const s=document.createElement('i');if(i<n)s.className='on';s.style.setProperty('--i',i);el.appendChild(s);}if(anim){void el.offsetWidth;el.classList.add('is-filling');}}
+const m=document.getElementById('m'),m2=document.getElementById('m2');function upd(a){draw(m,v,10,a);document.getElementById('pct').textContent=v*10+'%';m.setAttribute('aria-valuenow',v*10);}
+upd(true);draw(m2,5,8,true);document.getElementById('up').onclick=()=>{v=Math.min(10,v+1);upd(false);};document.getElementById('dn').onclick=()=>{v=Math.max(0,v-1);upd(false);};document.getElementById('rp').onclick=()=>{upd(true);draw(m2,5,8,true);};
+</script>
+</body></html>

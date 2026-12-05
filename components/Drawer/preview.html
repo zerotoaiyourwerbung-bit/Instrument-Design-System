@@ -1,0 +1,10 @@
+<!-- @dsCard group="Overlays" height=540 subtitle="Side sheet for detail and edit flows" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}.ins-root{min-height:540px;box-sizing:border-box}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:540px;box-sizing:border-box;position:relative">
+<button class="ins-key" id="od">Open deal panel</button><div class="ins-scrim ins-scrim--end" id="sc" hidden><aside class="ins-drawer" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="ins-modal__head"><h3 id="dt">Sharma Textiles</h3><button class="ins-key ins-key--sm ins-key--round" id="cx" aria-label="Close" style="width:36px">×</button></div><div class="ins-modal__body"><div class="ins-stat"><span class="ins-label">Deal value</span><span class="ins-readout">₹4.8L</span></div><div class="ins-field"><span class="ins-label">Stage</span><div class="ins-seg"><button aria-pressed="false">New</button><button aria-pressed="true">Proposal</button><button aria-pressed="false">Won</button></div></div><div class="ins-field"><label class="ins-label" for="n">Notes</label><textarea id="n" class="ins-input ins-textarea" placeholder="Next step…"></textarea></div></div><div class="ins-modal__foot"><button class="ins-key ins-key--signal" id="sv">Save</button></div></aside></div>
+</div>
+<script>
+const sc=document.getElementById('sc');const o=()=>{sc.hidden=false;document.getElementById('n').focus()},c=()=>{sc.hidden=true};document.getElementById('od').onclick=o;document.getElementById('cx').onclick=c;document.getElementById('sv').onclick=c;sc.onclick=e=>{if(e.target===sc)c()};document.onkeydown=e=>{if(e.key==='Escape')c()};sc.hidden=false;
+</script>
+</body></html>

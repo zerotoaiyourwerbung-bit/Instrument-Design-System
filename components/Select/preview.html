@@ -1,0 +1,20 @@
+<!-- @dsCard group="Forms" height=330 subtitle="Custom listbox with keyboard support" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}.ins-root{min-height:330px;box-sizing:border-box}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:330px;box-sizing:border-box;position:relative">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:640px">
+<div class="ins-field"><span class="ins-label" id="sl">Pipeline stage</span><div class="ins-anchor" style="display:block" id="s1">
+<button class="ins-select" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sl"><span data-v>Qualified</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></button>
+<div class="ins-pop" role="listbox" hidden></div></div></div>
+<div class="ins-field"><span class="ins-label" id="sl2">Owner (searchable)</span><div class="ins-anchor" style="display:block" id="s2">
+<button class="ins-select" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sl2"><span data-v>Choose a teammate</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></button>
+<div class="ins-pop" role="listbox" hidden><input class="ins-combo-input" placeholder="Search…" aria-label="Search"><div data-list></div></div></div></div></div>
+</div>
+<script>
+function sel(id,items){const root=document.getElementById(id),btn=root.querySelector('button'),pop=root.querySelector('.ins-pop'),list=pop.querySelector('[data-list]')||pop,v=btn.querySelector('[data-v]'),q=pop.querySelector('input');
+let cur=v.textContent;function draw(f=''){list.innerHTML='';items.filter(i=>i.toLowerCase().includes(f.toLowerCase())).forEach(i=>{const o=document.createElement('button');o.className='ins-opt';o.setAttribute('role','option');o.setAttribute('aria-selected',i===cur);o.textContent=i;o.onclick=()=>{cur=i;v.textContent=i;close()};list.appendChild(o)})}
+function open(){pop.hidden=false;btn.setAttribute('aria-expanded','true');draw();q&&q.focus()}function close(){pop.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}
+btn.onclick=()=>pop.hidden?open():close();q&&(q.oninput=()=>draw(q.value));root.onkeydown=e=>{if(e.key==='Escape')close()};document.addEventListener('click',e=>{if(!root.contains(e.target)&&!pop.hidden)close()})}
+sel('s1',['New','Qualified','Proposal','Won','Lost']);document.querySelector('#s1 button').click();sel('s2',['Rahul Carpenter','Yuvraj Bokhre','Zaid Ahmed','Shreesh','Priya Sharma']);
+</script>
+</body></html>

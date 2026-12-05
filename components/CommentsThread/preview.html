@@ -1,0 +1,12 @@
+<!-- @dsCard group="Collaboration" height=480 subtitle="Threaded comments with mentions" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div style="max-width:560px;display:flex;flex-direction:column;gap:16px" id="cm"><div class="ins-cmt"><span class="ins-avatar ins-avatar--sm ins-avatar--ink">RC</span><div><div class="ins-cmt__meta"><b>Rahul</b><span>2h ago</span></div><div class="ins-cmt__bubble">Rate final karne se pehle <span class="ins-mention">@Yuvraj</span> se margin confirm kar lo.</div>
+<div class="ins-cmt"><span class="ins-avatar ins-avatar--sm">YB</span><div><div class="ins-cmt__meta"><b>Yuvraj</b><span>1h ago</span></div><div class="ins-cmt__bubble">Done, 18% margin pe approve hai.</div></div></div></div></div>
+<div class="ins-prompt"><input id="ci" placeholder="Reply, use @ to mention…" aria-label="Comment"><button class="ins-key ins-key--signal ins-key--sm" id="cs">Post</button></div></div>
+</div>
+<script>
+document.getElementById('cs').onclick=()=>{const i=document.getElementById('ci');if(!i.value.trim())return;const h=i.value.replace(/</g,'&lt;').replace(/@(\w+)/g,'<span class="ins-mention">@$1</span>');document.querySelector('#cm .ins-cmt > div').insertAdjacentHTML('beforeend','<div class="ins-cmt"><span class="ins-avatar ins-avatar--sm ins-avatar--ink">RC</span><div><div class="ins-cmt__meta"><b>Rahul</b><span>just now</span></div><div class="ins-cmt__bubble">'+h+'</div></div></div>');i.value=''};
+</script>
+</body></html>

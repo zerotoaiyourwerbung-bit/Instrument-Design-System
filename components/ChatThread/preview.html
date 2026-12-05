@@ -1,0 +1,19 @@
+<!-- @dsCard group="AI" height=330 subtitle="Thinking scan, then the answer streams in" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%">
+<div class="ins-panel" style="max-width:460px;padding:18px">
+<div class="ins-chat" id="chat" aria-live="polite">
+<div class="ins-msg-user">Is deal ko Hindi mein summarise karo</div>
+<div class="ins-thinking" id="think"><span class="ins-chase" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Reading deal 0142 and 3 activities</div>
+<p class="ins-msg-ai ins-deva" id="ans" hidden></p>
+</div>
+<button class="ins-key ins-key--ghost ins-key--sm" id="rp" style="margin-top:10px">Replay</button></div>
+</div>
+<script>
+const TXT='यह डील अगले हफ्ते बंद हो सकती है। बजट मंज़ूर हो चुका है, बस टीम डेमो बाकी है।';const R=matchMedia('(prefers-reduced-motion: reduce)').matches;let timer;
+function run(){clearInterval(timer);const th=document.getElementById('think'),a=document.getElementById('ans');th.hidden=false;a.hidden=true;a.textContent='';
+setTimeout(()=>{th.hidden=true;a.hidden=false;if(R){a.textContent=TXT;return;}const w=TXT.split(' ');let i=0;const c=document.createElement('span');c.className='ins-caret';timer=setInterval(()=>{a.textContent=w.slice(0,++i).join(' ');a.appendChild(c);if(i>=w.length){clearInterval(timer);setTimeout(()=>c.remove(),900);}},110);},R?0:1400);}
+run();document.getElementById('rp').onclick=run;
+</script>
+</body></html>

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=620 subtitle="Sectioned settings form with sticky actions" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<form class="ins-form" style="max-width:860px" onsubmit="return false">
+<section class="ins-form__section"><div><h3 class="ins-form__title">Company</h3><p class="ins-form__desc">Shown on invoices and in the customer portal.</p></div>
+<div class="ins-form__grid"><div class="ins-field"><label class="ins-label" for="a">Legal name</label><input class="ins-input" id="a" value="YourWerbung"></div><div class="ins-field"><label class="ins-label" for="b">GSTIN</label><input class="ins-input" id="b" value="23AAAAA0000A1Z5" style="font-family:var(--font-mono);font-weight:700"></div><div class="ins-field ins-form__full"><label class="ins-label" for="c">Address</label><input class="ins-input" id="c" value="Indore, Madhya Pradesh"></div></div></section>
+<section class="ins-form__section"><div><h3 class="ins-form__title">Notifications</h3><p class="ins-form__desc">Choose where deal updates land.</p></div>
+<div style="display:flex;flex-direction:column;gap:14px"><label class="ins-toggle"><input type="checkbox" checked><span class="ins-toggle__track"><span class="ins-toggle__thumb"></span></span>WhatsApp alerts</label><label class="ins-toggle"><input type="checkbox"><span class="ins-toggle__track"><span class="ins-toggle__thumb"></span></span>Daily email digest</label></div></section>
+<div class="ins-form__actions"><span class="ins-hint" style="margin-right:auto"><span class="ins-led ins-led--warn"></span>Unsaved changes</span><button class="ins-key ins-key--ghost">Cancel</button><button class="ins-key ins-key--signal">Save changes</button></div></form>
+</div>
+</body></html>

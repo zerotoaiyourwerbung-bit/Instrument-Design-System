@@ -1,0 +1,11 @@
+<!-- @dsCard group="Data" height=200 subtitle="Applied filters as removable keys" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div class="ins-filters" id="fb"><div class="ins-anchor"><button class="ins-key ins-key--sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add filter</button></div></div><div style="margin-top:14px;display:flex;gap:12px;align-items:center"><span class="ins-hint" id="cnt"></span><button class="ins-key ins-key--ghost ins-key--sm" id="clr">Clear all</button></div>
+</div>
+<script>
+const fb=document.getElementById('fb');const f=[['Stage','Proposal'],['Owner','Rahul'],['Value','> ₹1L']];function d(){fb.querySelectorAll('.ins-filter').forEach(x=>x.remove());f.forEach((x,i)=>{const e=document.createElement('span');e.className='ins-filter';e.innerHTML='<span>'+x[0]+'</span>'+x[1]+'<button aria-label="Remove">×</button>';e.querySelector('button').onclick=()=>{f.splice(i,1);d()};fb.insertBefore(e,fb.lastElementChild)});document.getElementById('cnt').textContent=f.length?(f.length*37)+' deals match':'All 478 deals'}
+document.getElementById('clr').onclick=()=>{f.length=0;d()};d();
+</script>
+</body></html>

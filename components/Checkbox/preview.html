@@ -1,0 +1,21 @@
+<!-- @dsCard group="Forms" height=210 subtitle="Recessed box, signal tick, indeterminate state" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<div class="ins-root" style="padding:24px;min-height:100%;position:relative">
+<div style="display:grid;grid-template-columns:repeat(3,max-content);gap:18px 48px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:10px"><span class="ins-label">Checkbox</span>
+<label class="ins-check"><input type="checkbox" checked><span class="ins-check__box"></span>Send GST invoice</label>
+<label class="ins-check"><input type="checkbox"><span class="ins-check__box"></span>Add to WhatsApp list</label>
+<label class="ins-check"><input type="checkbox" disabled><span class="ins-check__box"></span>Locked option</label></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span class="ins-label">Select all</span>
+<label class="ins-check"><input type="checkbox" id="all"><span class="ins-check__box"></span>All deals</label>
+<label class="ins-check"><input type="checkbox" class="c" checked><span class="ins-check__box"></span>Sharma Textiles</label>
+<label class="ins-check"><input type="checkbox" class="c"><span class="ins-check__box"></span>Patel Agro</label></div>
+</div>
+</div>
+<script>
+const all=document.getElementById('all'),cs=[...document.querySelectorAll('.c')];
+function sync(){const n=cs.filter(c=>c.checked).length;all.checked=n===cs.length;all.indeterminate=n>0&&n<cs.length}
+cs.forEach(c=>c.onchange=sync);all.onchange=()=>{cs.forEach(c=>c.checked=all.checked);sync()};sync();
+</script>
+</body></html>
